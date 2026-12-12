@@ -43,6 +43,9 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Tells phone browsers this site has its own light and dark looks,
+            so they shouldn't darken it on their own. */}
+        <meta name="color-scheme" content="light dark" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">

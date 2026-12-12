@@ -14,7 +14,9 @@
   --brand-soft: #f6e4da;
   --brand-text: #b4471f;
   --leaf: #2f6f4f;
-  color-scheme: light;
+  /* "only" stops phone browsers with an automatic dark mode (Chrome, Brave,
+     Samsung Internet) from darkening the page when the visitor picked light. */
+  color-scheme: only light;
 }
 
 /* Dark theme colours: same roles, night-friendly values. */
@@ -28,7 +30,7 @@
   --brand-soft: #2a1f1a;
   --brand-text: #f08a5d;
   --leaf: #2c5e45;
-  color-scheme: dark;
+  color-scheme: only dark;
 }
 
 @theme inline {
