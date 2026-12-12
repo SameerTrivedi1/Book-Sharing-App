@@ -110,6 +110,7 @@ test("forgot password: the email link lets you set a new one", async ({ page, br
 
   const link = await linkFromEmail(email);
   await page.goto(link);
+  await page.getByRole("button", { name: "Continue" }).filter({ visible: true }).click();
   await expect(page).toHaveURL(/\/en\/reset-password$/);
   await field(page, "New password").fill("a-brand-new-password");
   await page.getByRole("button", { name: "Save new password" }).click();
@@ -122,6 +123,46 @@ test("forgot password: the email link lets you set a new one", async ({ page, br
   await field(fresh, "Password").fill("a-brand-new-password");
   await submit(fresh).click();
   await expect(fresh).toHaveURL(/\/en$/);
+});
+
+test("the confirmation email works in a different browser, and only once", async ({ page, browser }) => {
+  const email = newEmail("otherbrowser");
+  await page.goto("/hi/signup");
+  await field(page, "आपका नाम").fill("Other Browser");
+  await field(page, "ईमेल").fill(email);
+  await field(page, "पासवर्ड").fill(PASSWORD);
+  await submit(page).click();
+  await expect(page).toHaveURL(/\/hi\/check-email$/);
+  await expect(page.getByText("हमने आपके ईमेल पर पुष्टि का लिंक भेजा है।")).toBeVisible();
+
+  // Open the email somewhere else, e.g. the Gmail app on a phone.
+  const link = await linkFromEmail(email);
+  expect(link).toContain("/hi/confirm?"); // the email follows the person's language
+  const phone = await (await browser.newContext()).newPage();
+  await phone.goto(link);
+  await phone.getByRole("button", { name: "मेरे ईमेल की पुष्टि करें" }).click();
+  await expect(phone).toHaveURL(/\/hi\/profile\?welcome=1$/);
+
+  // Using the same link again explains that it's used up.
+  const again = await (await browser.newContext()).newPage();
+  await again.goto(link);
+  await again.getByRole("button", { name: "मेरे ईमेल की पुष्टि करें" }).click();
+  await expect(again.getByText("यह लिंक पुराना हो गया है")).toBeVisible();
+});
+
+test("you can't log in before confirming your email", async ({ page }) => {
+  const email = newEmail("unconfirmed");
+  await page.goto("/en/signup");
+  await field(page, "Your name").fill("Not Yet");
+  await field(page, "Email").fill(email);
+  await field(page, "Password").fill(PASSWORD);
+  await submit(page).click();
+  await expect(page).toHaveURL(/\/en\/check-email$/);
+  await page.goto("/en/login");
+  await field(page, "Email").fill(email);
+  await field(page, "Password").fill(PASSWORD);
+  await submit(page).click();
+  await expect(page.getByText("Please confirm your email first.")).toBeVisible();
 });
 
 test("an old or broken email link explains what happened", async ({ page }) => {

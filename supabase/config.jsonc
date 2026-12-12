@@ -186,7 +186,7 @@
     "enabled": true,
     // The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
     // in emails.
-    "site_url": "http://localhost:3000",
+    "site_url": "http://localhost:3100",
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
@@ -258,7 +258,8 @@
       // addresses. If disabled, only the new email is required to confirm.
       "double_confirm_changes": true,
       // If enabled, users need to confirm their email address before signing in.
-      "enable_confirmations": false,
+      // On, to match the real project.
+      "enable_confirmations": true,
       // If enabled, users will need to reauthenticate or have logged in recently to change their password.
       "secure_password_change": false,
       // If enabled, users will need to provide their current password to change their password, unless
@@ -282,13 +283,17 @@
       //   "sender_name": "Admin"
       // },
 
-      // Uncomment to customize email template
-      // "template": {
-      //   "invite": {
-      //     "subject": "You have been invited",
-      //     "content_path": "./supabase/templates/invite.html"
-      //   }
-      // },
+      // Our own email templates (the real project uses the same HTML, pasted in the dashboard).
+      "template": {
+        "confirmation": {
+          "subject": "Confirm your BookShare Kanpur account / अपने खाते की पुष्टि करें",
+          "content_path": "./supabase/templates/confirm-signup.html"
+        },
+        "recovery": {
+          "subject": "Reset your BookShare Kanpur password / पासवर्ड बदलें",
+          "content_path": "./supabase/templates/reset-password.html"
+        }
+      },
 
       // Uncomment to customize notification email template
       // "notification": {

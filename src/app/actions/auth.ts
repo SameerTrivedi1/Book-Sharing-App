@@ -56,10 +56,31 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
     },
   });
   if (error) return { error: authErrorKey(error), values };
+  // With email confirmation on, Supabase answers an already-used email with an
+  // empty account instead of an error (and sends no email).
+  if (data.user && data.user.identities?.length === 0) return { error: "emailTaken", values };
 
   // If email confirmation is switched off, the person is logged in straight away.
   if (data.session) redirect(`/${lang}/profile?welcome=1`);
-  return { done: "checkEmail", values };
+  redirect(`/${lang}/check-email`);
+}
+
+/**
+ * Runs when someone taps the button on the page an email link opens.
+ * Checks the one-time code from the email, which logs them in, then sends them on.
+ * Works in any browser, so it doesn't matter where the email is opened.
+ */
+export async function confirmFromEmail(_prev: FormState, formData: FormData): Promise<FormState> {
+  const lang = readLang(formData);
+  const tokenHash = text(formData, "token_hash");
+  const type = text(formData, "type") === "recovery" ? "recovery" : "email";
+  if (!tokenHash) return { error: "linkExpired" };
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
+  if (error) return { error: authErrorKey(error) === "tooMany" ? "tooMany" : "linkExpired" };
+
+  redirect(type === "recovery" ? `/${lang}/reset-password` : `/${lang}/profile?welcome=1`);
 }
 
 export async function logIn(_prev: FormState, formData: FormData): Promise<FormState> {

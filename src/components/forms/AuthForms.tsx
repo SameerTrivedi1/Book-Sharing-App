@@ -5,6 +5,7 @@ import { useActionState, useId } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import {
+  confirmFromEmail,
   logIn,
   logInWithGoogle,
   sendResetLink,
@@ -87,7 +88,6 @@ export function SignupForm({ lang, t }: Props) {
   const [state, action] = useActionState<FormState, FormData>(signUp, {});
   // Unique ids, because Next.js keeps recently visited pages (hidden) on the page.
   const uid = useId();
-  if (state.done === "checkEmail") return <FormMessage kind="success">{t.checkEmail}</FormMessage>;
   const f = state.fields ?? {};
   return (
     <>
@@ -153,6 +153,36 @@ export function ResetPasswordForm({ lang, t }: Props) {
           aria-invalid={!!passwordError} className={inputClass} />
       </Field>
       <SubmitButton label={t.savePassword} working={t.working} />
+    </form>
+  );
+}
+
+export function ConfirmEmailForm({
+  lang,
+  t,
+  tokenHash,
+  type,
+  buttonLabel,
+}: Props & { tokenHash: string; type: string; buttonLabel: string }) {
+  const [state, action] = useActionState<FormState, FormData>(
+    confirmFromEmail,
+    tokenHash ? {} : { error: "linkExpired" },
+  );
+  return (
+    <form action={action} className="space-y-4">
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="token_hash" value={tokenHash} />
+      <input type="hidden" name="type" value={type} />
+      {state.error ? <FormMessage kind="error">{errorText(t, state.error)!}</FormMessage> : null}
+      {state.error === "linkExpired" ? (
+        <p className="text-center text-sm">
+          <Link href={`/${lang}/${type === "recovery" ? "forgot-password" : "login"}`} className={linkClass}>
+            {type === "recovery" ? t.sendLink : t.toLogin}
+          </Link>
+        </p>
+      ) : (
+        <SubmitButton label={buttonLabel} working={t.working} />
+      )}
     </form>
   );
 }

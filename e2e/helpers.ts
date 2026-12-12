@@ -25,6 +25,11 @@ export async function signUp(page: Page, email: string, name = "Sam Trivedi", la
   await field(page, hi ? "ईमेल" : "Email").fill(email);
   await field(page, hi ? "पासवर्ड" : "Password").fill(PASSWORD);
   await submit(page).click();
+  await expect(page).toHaveURL(new RegExp(`/${lang}/check-email$`));
+  // Open the confirmation email and tap its button, like a real person would.
+  await page.goto(await linkFromEmail(email));
+  await expect(page).toHaveURL(new RegExp(`/${lang}/confirm\\?`));
+  await submit(page).click();
   await expect(page).toHaveURL(new RegExp(`/${lang}/profile\\?welcome=1$`));
 }
 

@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 import { PASSWORD, newEmail } from "./helpers";
@@ -5,14 +6,25 @@ import { PASSWORD, newEmail } from "./helpers";
 // Talks to the database directly, the way a curious person with the public key could.
 const URL = "http://127.0.0.1:54321";
 const KEY = "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH";
+// The practice database's admin key, read from the local Supabase (never the real project).
+function localAdminKey(): string {
+  const status = JSON.parse(execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+  return status.SECRET_KEY;
+}
 
+/** Makes a confirmed account and logs in as it. */
 async function newUser(tag: string) {
-  const client = createClient(URL, KEY, { auth: { persistSession: false } });
-  const { data, error } = await client.auth.signUp({
-    email: newEmail(tag),
+  const admin = createClient(URL, localAdminKey(), { auth: { persistSession: false } });
+  const email = newEmail(tag);
+  const created = await admin.auth.admin.createUser({
+    email,
     password: PASSWORD,
-    options: { data: { full_name: tag } },
+    email_confirm: true,
+    user_metadata: { full_name: tag },
   });
+  expect(created.error).toBeNull();
+  const client = createClient(URL, KEY, { auth: { persistSession: false } });
+  const { data, error } = await client.auth.signInWithPassword({ email, password: PASSWORD });
   expect(error).toBeNull();
   return { client, id: data.user!.id };
 }

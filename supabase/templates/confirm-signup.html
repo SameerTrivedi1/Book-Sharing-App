@@ -1,0 +1,13 @@
+<!-- Supabase email template: "Confirm signup". Subject: Confirm your BookShare Kanpur account / अपने खाते की पुष्टि करें -->
+<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2933;">
+  <h2 style="color: #b4471f;">BookShare Kanpur</h2>
+  <p>Welcome! Tap the button below to confirm your email and finish creating your account.</p>
+  <p>स्वागत है! अपने ईमेल की पुष्टि करने और खाता बनाना पूरा करने के लिए नीचे दिया बटन दबाएँ।</p>
+  <p style="margin: 28px 0;">
+    <a href="{{ .SiteURL }}/{{ if eq .Data.language "hi" }}hi{{ else }}en{{ end }}/confirm?token_hash={{ .TokenHash }}&type=email"
+       style="background: #b4471f; color: #ffffff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+      Confirm my email / पुष्टि करें
+    </a>
+  </p>
+  <p style="font-size: 13px; color: #5b6470;">If you didn't sign up, you can ignore this email. / अगर आपने खाता नहीं बनाया, तो इस ईमेल को अनदेखा करें।</p>
+</div>
