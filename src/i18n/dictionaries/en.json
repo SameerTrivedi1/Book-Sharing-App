@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "title": "BookShare Kanpur: rent books from readers near you",
+    "description": "Rent books from people in Kanpur for a fraction of the cover price. List your own books and earn from them."
+  },
+  "brand": {
+    "name": "BookShare Kanpur",
+    "tagline": "Read more, spend less"
+  },
+  "nav": {
+    "browse": "Browse",
+    "listBook": "List a book",
+    "myRentals": "My rentals",
+    "login": "Log in",
+    "language": "Language",
+    "menu": "Menu"
+  },
+  "hero": {
+    "title": "Rent books from readers in Kanpur",
+    "subtitle": "Read any book for 10 to 25% of its cover price. Got books on your shelf? List them and earn every time someone reads them.",
+    "browseCta": "Browse books",
+    "listCta": "List your books",
+    "comingSoon": "Coming soon"
+  },
+  "categories": {
+    "title": "Browse by category",
+    "fiction": "Fiction",
+    "selfHelp": "Self-help",
+    "motivational": "Motivational",
+    "psychology": "Psychology",
+    "history": "History",
+    "biography": "Biography",
+    "business": "Business and money",
+    "spiritual": "Spiritual and religion",
+    "examPrep": "Exam preparation",
+    "science": "Science and tech",
+    "children": "Children",
+    "hindiLiterature": "Hindi literature"
+  },
+  "howItWorks": {
+    "title": "How it works",
+    "step1Title": "Find a book",
+    "step1Text": "Browse books listed by readers across Kanpur.",
+    "step2Title": "Pick how long",
+    "step2Text": "Rent for 7, 14, 21 or 30 days and pay by UPI.",
+    "step3Title": "Read and return",
+    "step3Text": "The book comes to you and goes back when you are done. Your deposit is refunded."
+  },
+  "pricing": {
+    "title": "What it costs",
+    "subtitle": "The rental fee is a share of the price printed on the book (MRP).",
+    "days": "{days} days",
+    "ofMrp": "of MRP",
+    "example": "For a ₹400 book: ₹{fee} for {days} days",
+    "depositNote": "A refundable deposit keeps owners' books safe. It gets smaller as you return books on time. Delivery is charged separately."
+  },
+  "owners": {
+    "title": "Earn from your bookshelf",
+    "text": "Owners keep 70% of every rental fee. A ₹400 book rented for two weeks earns you ₹42, and you still own the book."
+  },
+  "footer": {
+    "made": "Made in Kanpur",
+    "rights": "All rights reserved."
+  }
+}
