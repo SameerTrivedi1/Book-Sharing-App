@@ -5,6 +5,7 @@ import { locales, hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import RememberLanguage from "@/components/RememberLanguage";
 import { themeInitScript } from "@/lib/theme";
 import "../globals.css";
 
@@ -45,6 +46,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">
+        <RememberLanguage lang={lang} />
         <SiteHeader lang={lang} dict={dict} />
         <main className="flex-1">{children}</main>
         <SiteFooter dict={dict} />

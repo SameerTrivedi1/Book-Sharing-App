@@ -1,33 +1,30 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_COOKIE, hasLocale, pickLocale } from "@/i18n/config";
+import { refreshSession } from "@/lib/supabase/proxy";
 
-// Every page lives under /en/... or /hi/...
-// A visitor who opens a link without a language (for example "/") is sent to
-// the language they chose before, or the one their phone or browser prefers.
-export function proxy(request: NextRequest) {
+// Runs before every page:
+// 1. Every page lives under /en/... or /hi/... A link without a language
+//    (for example "/") is sent to the visitor's saved or preferred language.
+// 2. Keeps a logged-in visitor's login fresh.
+// (The language choice itself is saved by <RememberLanguage> in the browser.)
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const first = pathname.split("/")[1] ?? "";
 
-  if (hasLocale(first)) {
-    // Remember the language the visitor is using now.
-    const response = NextResponse.next();
-    if (request.cookies.get(LOCALE_COOKIE)?.value !== first) {
-      response.cookies.set(LOCALE_COOKIE, first, {
-        path: "/",
-        maxAge: 60 * 60 * 24 * 365,
-        sameSite: "lax",
-      });
-    }
-    return response;
+  // Login links from emails and Google land on /auth/... with no language.
+  if (first === "auth") return refreshSession(request);
+
+  if (!hasLocale(first)) {
+    const locale = pickLocale(
+      request.cookies.get(LOCALE_COOKIE)?.value,
+      request.headers.get("accept-language"),
+    );
+    const url = request.nextUrl.clone();
+    url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+    return NextResponse.redirect(url);
   }
 
-  const locale = pickLocale(
-    request.cookies.get(LOCALE_COOKIE)?.value,
-    request.headers.get("accept-language"),
-  );
-  const url = request.nextUrl.clone();
-  url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(url);
+  return refreshSession(request);
 }
 
 export const config = {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { Locale } from "@/i18n/config";
+import { LOCALE_COOKIE, type Locale } from "@/i18n/config";
 
 const LABELS: Record<Locale, string> = { en: "English", hi: "हिंदी" };
 
@@ -31,6 +31,10 @@ export default function LanguageSwitch({
             key={target}
             href={hrefFor(target)}
             hrefLang={target}
+            onClick={() => {
+              // Save the choice straight away, before the new page has loaded.
+              document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=31536000; samesite=lax`;
+            }}
             aria-current={active ? "true" : undefined}
             className={
               "rounded-full px-3 py-1.5 font-medium transition-colors " +

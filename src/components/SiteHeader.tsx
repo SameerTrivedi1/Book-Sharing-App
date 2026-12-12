@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import LanguageSwitch from "./LanguageSwitch";
 import ThemeToggle from "./ThemeToggle";
+import AccountLink, { AccountLinkPlaceholder } from "./AccountLink";
 
 export default function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
@@ -17,9 +19,12 @@ export default function SiteHeader({ lang, dict }: { lang: Locale; dict: Diction
             <span className="hidden text-xs text-muted sm:block">{dict.brand.tagline}</span>
           </span>
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <ThemeToggle label={dict.nav.theme} lightLabel={dict.nav.light} darkLabel={dict.nav.dark} />
           <LanguageSwitch lang={lang} label={dict.nav.language} />
+          <Suspense fallback={<AccountLinkPlaceholder />}>
+            <AccountLink lang={lang} dict={dict} />
+          </Suspense>
         </div>
       </div>
     </header>
