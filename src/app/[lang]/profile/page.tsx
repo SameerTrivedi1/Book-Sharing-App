@@ -6,6 +6,8 @@ import { getCurrentProfile } from "@/lib/auth";
 import { logOut } from "@/app/actions/auth";
 import AuthCard from "@/components/AuthCard";
 import ProfileForm from "@/components/forms/ProfileForm";
+import Link from "next/link";
+import { quietButtonClass } from "@/components/PageShell";
 
 export default async function ProfilePage({ params, searchParams }: PageProps<"/[lang]/profile">) {
   const { lang } = await params;
@@ -44,6 +46,13 @@ async function ProfileContent({
   return (
     <>
       <ProfileForm lang={lang} dict={dict} profile={profile} notice={notice} />
+      <nav className="mt-6 grid gap-2 border-t border-line pt-6 sm:grid-cols-2">
+        <Link href={`/${lang}/my-books`} className={quietButtonClass}>{dict.nav.myBooks}</Link>
+        <Link href={`/${lang}/books/new`} className={quietButtonClass}>{dict.nav.listBook}</Link>
+        {profile.is_admin ? (
+          <Link href={`/${lang}/admin/books`} className={quietButtonClass + " sm:col-span-2"}>{dict.nav.admin}</Link>
+        ) : null}
+      </nav>
       <form action={logOut} className="mt-6 border-t border-line pt-6">
         <input type="hidden" name="lang" value={lang} />
         <button type="submit" className="w-full rounded-lg border border-line px-5 py-3 font-medium text-muted hover:text-ink">

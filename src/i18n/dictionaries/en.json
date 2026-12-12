@@ -19,7 +19,9 @@
     "dark": "Dark theme",
     "profile": "My profile",
     "logout": "Log out",
-    "account": "Account"
+    "account": "Account",
+    "myBooks": "My books",
+    "admin": "Check new books"
   },
   "hero": {
     "title": "Rent books from readers in Kanpur",
@@ -62,7 +64,8 @@
   },
   "owners": {
     "title": "Earn from your bookshelf",
-    "text": "Owners keep 70% of every rental fee. A ₹400 book rented for two weeks earns you ₹42, and you still own the book."
+    "text": "Owners keep 70% of every rental fee. A ₹400 book rented for two weeks earns you ₹42, and you still own the book.",
+    "cta": "List a book"
   },
   "footer": {
     "made": "Made in Kanpur",
@@ -161,5 +164,83 @@
     "checkText": "We've sent a confirmation link to your email. Open it to finish creating your account. It can take a minute to arrive; check the spam folder too.",
     "checkAnyDevice": "You can open the link on any phone or computer.",
     "backToLogin": "Back to log in"
+  },
+  "books": {
+    "newTitle": "List a book",
+    "newSubtitle": "Add a book from your shelf. We check every listing before it goes live, usually within a day.",
+    "titleLabel": "Book title",
+    "authorLabel": "Author",
+    "categoryLabel": "Category",
+    "categoryPlaceholder": "Choose a category",
+    "mrpLabel": "MRP (printed price)",
+    "mrpHint": "The price printed on the book, in rupees.",
+    "conditionLabel": "Condition",
+    "conditions": {
+      "likeNew": "Like new",
+      "good": "Good",
+      "fair": "Fair"
+    },
+    "conditionHints": {
+      "likeNew": "No marks, looks unread",
+      "good": "Some wear, no missing pages",
+      "fair": "Well used or has notes, all pages there"
+    },
+    "photosLabel": "Photos",
+    "photosHint": "Add 1 to 4 photos: the front cover first, then the back and any marks.",
+    "addPhoto": "Add photo",
+    "removePhoto": "Remove photo",
+    "cover": "Cover",
+    "earnPreview": "If someone rents it for 14 days, you earn ₹{amount}.",
+    "submit": "Send for approval",
+    "working": "Uploading photos…",
+    "profileIncomplete": "Before you list a book, add your area and phone number to your profile, so the delivery partner can collect it.",
+    "goToProfile": "Complete my profile",
+    "myTitle": "My books",
+    "mySubtitle": "Books you have listed, and whether they are live yet.",
+    "empty": "You haven't listed a book yet.",
+    "listOne": "List a book",
+    "listAnother": "List another book",
+    "added": "Thanks! Your book has been sent for approval.",
+    "removed": "Your listing was removed.",
+    "status": {
+      "pending": "Waiting for approval",
+      "approved": "Live",
+      "rejected": "Not approved"
+    },
+    "reason": "Reason: {reason}",
+    "remove": "Remove listing",
+    "removeAsk": "Remove this book from the site?",
+    "removeYes": "Yes, remove",
+    "mrpShort": "MRP ₹{mrp}",
+    "adminTitle": "Check new books",
+    "adminSubtitle": "Approve books that look right. If you reject one, give a short reason the owner will see.",
+    "adminEmpty": "Nothing waiting. You're all caught up.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "rejectReason": "Reason for rejecting",
+    "rejectReasonHint": "For example: photos are blurry, or the title doesn't match the cover.",
+    "listedBy": "Listed by {name}, {area}",
+    "approvedNote": "Book approved. It is now live.",
+    "rejectedNote": "Book rejected. The owner will see your reason.",
+    "failedNote": "That didn't work. Please try again.",
+    "errors": {
+      "titleRequired": "Enter the book's title.",
+      "titleTooLong": "Keep the title under 150 characters.",
+      "authorRequired": "Enter the author's name.",
+      "authorTooLong": "Keep the author's name under 100 characters.",
+      "categoryRequired": "Choose a category.",
+      "mrpRequired": "Enter the MRP printed on the book.",
+      "mrpInvalid": "Enter the price in whole rupees, like 350.",
+      "mrpRange": "MRP must be between ₹50 and ₹20,000.",
+      "conditionRequired": "Choose the book's condition.",
+      "photosRequired": "Add at least one photo of the book.",
+      "photosTooMany": "You can add up to 4 photos.",
+      "photosInvalid": "Something went wrong with the photos. Please add them again.",
+      "photoUnreadable": "We couldn't read that photo. Please use a JPG or PNG photo.",
+      "uploadFailed": "Photo upload failed. Check your internet and try again.",
+      "profileIncomplete": "Add your area and phone number to your profile first.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "listedByNoArea": "Listed by {name}"
   }
 }

@@ -41,3 +41,13 @@ These two are meant to be public; they end up in the website anyway.
 - **Pausing:** free projects pause after a week with nobody using them. Click **Restore** in the dashboard to wake one up.
 - **Google login** is a later, optional step. The button stays hidden until it's set up.
 
+
+## 5. Make yourself the admin (Feature 3)
+Admins approve new book listings. After running every migration (step 2), open **SQL Editor → New query**, paste this, put **your own email** between the quotes, and click **Run**:
+
+```sql
+update public.profiles set is_admin = true
+where id = (select id from auth.users where email = 'your-email@example.com');
+```
+
+You should see "Success. 1 row affected" (if it says 0 rows, check the email matches the one you signed up with). Log out and back in, then your profile page shows **Check new books**.

@@ -1,0 +1,63 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { hasLocale, type Locale } from "@/i18n/config";
+import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
+import { getCurrentUser } from "@/lib/auth";
+import { getMyBooks } from "@/lib/book-data";
+import { deleteBook } from "@/app/actions/books";
+import BookSummary from "@/components/BookSummary";
+import FormMessage from "@/components/forms/FormMessage";
+import PageShell, { buttonClass } from "@/components/PageShell";
+
+export default async function MyBooksPage({ params, searchParams }: PageProps<"/[lang]/my-books">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
+  return (
+    <PageShell title={dict.books.myTitle} subtitle={dict.books.mySubtitle}
+      action={<Link href={`/${lang}/books/new`} className={buttonClass}>{dict.books.listOne}</Link>}>
+      <Suspense fallback={<p className="text-muted">{dict.auth.working}</p>}>
+        <MyBooksContent lang={lang} dict={dict} searchParams={searchParams} />
+      </Suspense>
+    </PageShell>
+  );
+}
+
+async function MyBooksContent({ lang, dict, searchParams }: {
+  lang: Locale;
+  dict: Dictionary;
+  searchParams: PageProps<"/[lang]/my-books">["searchParams"];
+}) {
+  const user = await getCurrentUser();
+  if (!user) redirect(`/${lang}/login?next=/${lang}/my-books`);
+  const [books, query] = await Promise.all([getMyBooks(user.id), searchParams]);
+  const t = dict.books;
+  const notice = query.added ? t.added : query.removed ? t.removed : null;
+
+  return (
+    <div className="space-y-4">
+      {notice ? <FormMessage kind="success">{notice}</FormMessage> : null}
+      {books.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-line px-4 py-10 text-center text-muted">{t.empty}</p>
+      ) : (
+        <ul className="space-y-3">
+          {books.map((book) => (
+            <li key={book.id} className="rounded-xl border border-line bg-surface p-4" data-testid="my-book">
+              <BookSummary book={book} dict={dict} />
+              <details className="mt-3 text-sm">
+                <summary className="cursor-pointer text-muted hover:text-ink">{t.remove}</summary>
+                <form action={deleteBook} className="mt-2 flex flex-wrap items-center gap-3">
+                  <input type="hidden" name="lang" value={lang} />
+                  <input type="hidden" name="id" value={book.id} />
+                  <span>{t.removeAsk}</span>
+                  <button type="submit" className="rounded-lg bg-red-600 px-3 py-1.5 font-medium text-white">{t.removeYes}</button>
+                </form>
+              </details>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

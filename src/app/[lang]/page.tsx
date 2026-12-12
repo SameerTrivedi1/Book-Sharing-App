@@ -1,23 +1,11 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { RENTAL_PERIODS, RENTAL_RATES, rentalFee } from "@/lib/pricing";
 import { fill } from "@/lib/format";
+import { CATEGORIES } from "@/lib/categories";
 
-const CATEGORY_KEYS = [
-  ["fiction", "📖"],
-  ["selfHelp", "🌱"],
-  ["motivational", "🔥"],
-  ["psychology", "🧠"],
-  ["history", "🏛️"],
-  ["biography", "👤"],
-  ["business", "💼"],
-  ["spiritual", "🪔"],
-  ["examPrep", "📝"],
-  ["science", "🔬"],
-  ["children", "🧸"],
-  ["hindiLiterature", "✍️"],
-] as const;
 
 const EXAMPLE_MRP = 400;
 
@@ -61,7 +49,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <section className="mx-auto max-w-5xl px-4 py-12">
         <h2 className="text-2xl font-bold">{dict.categories.title}</h2>
         <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-          {CATEGORY_KEYS.map(([key, icon]) => (
+          {CATEGORIES.map(([key, icon]) => (
             <li
               key={key}
               className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-4"
@@ -116,6 +104,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div className="rounded-2xl bg-leaf px-6 py-8 text-white">
           <h2 className="text-2xl font-bold">{dict.owners.title}</h2>
           <p className="mt-2 max-w-2xl opacity-90">{dict.owners.text}</p>
+          <Link href={`/${lang}/books/new`}
+            className="mt-5 inline-flex rounded-lg bg-white px-5 py-2.5 font-semibold text-leaf">
+            {dict.owners.cta}
+          </Link>
         </div>
       </section>
     </>
