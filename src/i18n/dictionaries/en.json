@@ -157,12 +157,6 @@
     "other": "Other area"
   },
   "confirm": {
-    "emailTitle": "Confirm your email",
-    "emailText": "Tap the button to finish creating your account.",
-    "emailButton": "Confirm my email",
-    "recoveryTitle": "Reset your password",
-    "recoveryText": "Tap the button to continue and choose a new password.",
-    "recoveryButton": "Continue",
     "checkTitle": "Check your email",
     "checkText": "We've sent a confirmation link to your email. Open it to finish creating your account. It can take a minute to arrive; check the spam folder too.",
     "checkAnyDevice": "You can open the link on any phone or computer.",

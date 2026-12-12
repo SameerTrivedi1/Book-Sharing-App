@@ -283,17 +283,8 @@
       //   "sender_name": "Admin"
       // },
 
-      // Our own email templates (the real project uses the same HTML, pasted in the dashboard).
-      "template": {
-        "confirmation": {
-          "subject": "Confirm your BookShare Kanpur account / अपने खाते की पुष्टि करें",
-          "content_path": "./supabase/templates/confirm-signup.html"
-        },
-        "recovery": {
-          "subject": "Reset your BookShare Kanpur password / पासवर्ड बदलें",
-          "content_path": "./supabase/templates/reset-password.html"
-        }
-      },
+      // Custom email templates need custom SMTP on the real project, so we use the
+      // default emails here too.
 
       // Uncomment to customize notification email template
       // "notification": {

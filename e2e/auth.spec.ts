@@ -110,7 +110,6 @@ test("forgot password: the email link lets you set a new one", async ({ page, br
 
   const link = await linkFromEmail(email);
   await page.goto(link);
-  await page.getByRole("button", { name: "Continue" }).filter({ visible: true }).click();
   await expect(page).toHaveURL(/\/en\/reset-password$/);
   await field(page, "New password").fill("a-brand-new-password");
   await page.getByRole("button", { name: "Save new password" }).click();
@@ -137,16 +136,15 @@ test("the confirmation email works in a different browser, and only once", async
 
   // Open the email somewhere else, e.g. the Gmail app on a phone.
   const link = await linkFromEmail(email);
-  expect(link).toContain("/hi/confirm?"); // the email follows the person's language
   const phone = await (await browser.newContext()).newPage();
   await phone.goto(link);
-  await phone.getByRole("button", { name: "मेरे ईमेल की पुष्टि करें" }).click();
   await expect(phone).toHaveURL(/\/hi\/profile\?welcome=1$/);
+  await expect(phone.getByText("स्वागत है!")).toBeVisible();
+  await expect(phone.getByRole("link", { name: "मेरी प्रोफ़ाइल" })).toBeVisible();
 
   // Using the same link again explains that it's used up.
   const again = await (await browser.newContext()).newPage();
   await again.goto(link);
-  await again.getByRole("button", { name: "मेरे ईमेल की पुष्टि करें" }).click();
   await expect(again.getByText("यह लिंक पुराना हो गया है")).toBeVisible();
 });
 

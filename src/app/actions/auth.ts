@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/server";
+import { createEmailLinkClient } from "@/lib/supabase/email-links";
 import {
   authErrorKey,
   checkEmail,
@@ -46,13 +47,12 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
   if (passwordError) fields.password = passwordError;
   if (Object.keys(fields).length) return { fields, values };
 
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({
+  const { data, error } = await createEmailLinkClient().auth.signUp({
     email,
     password,
     options: {
       data: { full_name: fullName.trim(), language: lang },
-      emailRedirectTo: `${siteUrl()}/auth/callback?next=${encodeURIComponent(`/${lang}/profile?welcome=1`)}`,
+      emailRedirectTo: `${siteUrl()}/${lang}/auth-finish`,
     },
   });
   if (error) return { error: authErrorKey(error), values };
@@ -61,26 +61,12 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
   if (data.user && data.user.identities?.length === 0) return { error: "emailTaken", values };
 
   // If email confirmation is switched off, the person is logged in straight away.
-  if (data.session) redirect(`/${lang}/profile?welcome=1`);
+  if (data.session) {
+    const supabase = await createClient();
+    await supabase.auth.setSession(data.session);
+    redirect(`/${lang}/profile?welcome=1`);
+  }
   redirect(`/${lang}/check-email`);
-}
-
-/**
- * Runs when someone taps the button on the page an email link opens.
- * Checks the one-time code from the email, which logs them in, then sends them on.
- * Works in any browser, so it doesn't matter where the email is opened.
- */
-export async function confirmFromEmail(_prev: FormState, formData: FormData): Promise<FormState> {
-  const lang = readLang(formData);
-  const tokenHash = text(formData, "token_hash");
-  const type = text(formData, "type") === "recovery" ? "recovery" : "email";
-  if (!tokenHash) return { error: "linkExpired" };
-
-  const supabase = await createClient();
-  const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
-  if (error) return { error: authErrorKey(error) === "tooMany" ? "tooMany" : "linkExpired" };
-
-  redirect(type === "recovery" ? `/${lang}/reset-password` : `/${lang}/profile?welcome=1`);
 }
 
 export async function logIn(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -125,9 +111,8 @@ export async function sendResetLink(_prev: FormState, formData: FormData): Promi
   const emailError = checkEmail(email);
   if (emailError) return { fields: { email: emailError }, values: { email } };
 
-  const supabase = await createClient();
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${siteUrl()}/auth/callback?next=${encodeURIComponent(`/${lang}/reset-password`)}`,
+  const { error } = await createEmailLinkClient().auth.resetPasswordForEmail(email, {
+    redirectTo: `${siteUrl()}/${lang}/auth-finish`,
   });
   // Too many requests is worth telling; otherwise never reveal whether the email has an account.
   if (error && authErrorKey(error) === "tooMany") return { error: "tooMany", values: { email } };

@@ -41,15 +41,3 @@ These two are meant to be public; they end up in the website anyway.
 - **Pausing:** free projects pause after a week with nobody using them. Click **Restore** in the dashboard to wake one up.
 - **Google login** is a later, optional step. The button stays hidden until it's set up.
 
-## 5. Email templates (so email links work on any phone or app)
-Our emails link to a page on our own site that works in any browser. Supabase's default emails don't, so replace two of them:
-
-1. Open **Authentication → Emails** (in the left menu), on the **Templates** tab.
-2. Choose **Confirm signup**:
-   - **Subject:** `Confirm your BookShare Kanpur account / अपने खाते की पुष्टि करें`
-   - **Body:** delete what's there, paste everything from `supabase/templates/confirm-signup.html`, and click **Save**.
-3. Choose **Reset password**:
-   - **Subject:** `Reset your BookShare Kanpur password / पासवर्ड बदलें`
-   - **Body:** paste everything from `supabase/templates/reset-password.html`, and click **Save**.
-
-These links use the **Site URL** from step 3, so set that first.
