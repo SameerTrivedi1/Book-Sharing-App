@@ -1,14 +1,46 @@
 @import "tailwindcss";
 
+/* "dark:" styles apply when <html> has the class "dark". */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme colours (the default). */
+:root {
+  --paper: #fbf8f3;
+  --surface: #ffffff;
+  --ink: #1f2933;
+  --muted: #5b6470;
+  --line: #e7e1d6;
+  --brand: #b4471f;
+  --brand-soft: #f6e4da;
+  --brand-text: #b4471f;
+  --leaf: #2f6f4f;
+  color-scheme: light;
+}
+
+/* Dark theme colours: same roles, night-friendly values. */
+.dark {
+  --paper: #14171c;
+  --surface: #1d2229;
+  --ink: #ece8e1;
+  --muted: #a3abb5;
+  --line: #2e353e;
+  --brand: #c4552b;
+  --brand-soft: #2a1f1a;
+  --brand-text: #f08a5d;
+  --leaf: #2c5e45;
+  color-scheme: dark;
+}
+
 @theme inline {
-  --color-paper: #fbf8f3;
-  --color-ink: #1f2933;
-  --color-muted: #5b6470;
-  --color-line: #e7e1d6;
-  --color-brand: #b4471f;
-  --color-brand-dark: #8f3616;
-  --color-brand-soft: #f6e4da;
-  --color-leaf: #2f6f4f;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-text: var(--brand-text);
+  --color-leaf: var(--leaf);
   --font-sans: var(--font-latin), var(--font-devanagari), system-ui, sans-serif;
 }
 

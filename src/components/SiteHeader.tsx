@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import LanguageSwitch from "./LanguageSwitch";
+import ThemeToggle from "./ThemeToggle";
 
 export default function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
@@ -13,10 +14,13 @@ export default function SiteHeader({ lang, dict }: { lang: Locale; dict: Diction
           </span>
           <span className="leading-tight">
             <span className="block font-bold">{dict.brand.name}</span>
-            <span className="block text-xs text-muted">{dict.brand.tagline}</span>
+            <span className="hidden text-xs text-muted sm:block">{dict.brand.tagline}</span>
           </span>
         </Link>
-        <LanguageSwitch lang={lang} label={dict.nav.language} />
+        <div className="flex items-center gap-2">
+          <ThemeToggle label={dict.nav.theme} lightLabel={dict.nav.light} darkLabel={dict.nav.dark} />
+          <LanguageSwitch lang={lang} label={dict.nav.language} />
+        </div>
       </div>
     </header>
   );

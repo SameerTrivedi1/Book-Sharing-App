@@ -13,7 +13,10 @@
     "myRentals": "My rentals",
     "login": "Log in",
     "language": "Language",
-    "menu": "Menu"
+    "menu": "Menu",
+    "theme": "Theme",
+    "light": "Light theme",
+    "dark": "Dark theme"
   },
   "hero": {
     "title": "Rent books from readers in Kanpur",

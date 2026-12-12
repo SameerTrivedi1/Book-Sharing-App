@@ -26,5 +26,6 @@ npm run test:e2e   # a robot browser clicks through the site on a phone and a la
 | Pricing rules (10/15/20/25% of MRP, 70/30 split) | `src/lib/pricing.ts` |
 | Home page | `src/app/[lang]/page.tsx` |
 | Language redirect and memory | `src/proxy.ts` |
+| Light and dark colours | `src/app/globals.css` |
 
 Every page lives under `/en/...` or `/hi/...`. The site remembers the visitor's choice.

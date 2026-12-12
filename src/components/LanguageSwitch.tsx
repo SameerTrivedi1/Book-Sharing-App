@@ -23,7 +23,7 @@ export default function LanguageSwitch({
   }
 
   return (
-    <nav aria-label={label} className="flex rounded-full border border-line bg-white p-0.5 text-sm">
+    <nav aria-label={label} className="flex rounded-full border border-line bg-surface p-0.5 text-sm">
       {(Object.keys(LABELS) as Locale[]).map((target) => {
         const active = target === lang;
         return (

@@ -5,6 +5,7 @@ import { locales, hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { themeInitScript } from "@/lib/theme";
 import "../globals.css";
 
 const latin = Noto_Sans({ variable: "--font-latin", subsets: ["latin"] });
@@ -38,7 +39,11 @@ export default async function RootLayout({
     <html
       lang={lang}
       className={`${latin.variable} ${devanagari.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">
         <SiteHeader lang={lang} dict={dict} />
         <main className="flex-1">{children}</main>

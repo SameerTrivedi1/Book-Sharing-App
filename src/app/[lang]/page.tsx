@@ -49,7 +49,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </span>
             <span
               aria-disabled="true"
-              className="rounded-lg border border-brand px-5 py-3 font-semibold text-brand"
+              className="rounded-lg border border-brand-text px-5 py-3 font-semibold text-brand-text"
             >
               {dict.hero.listCta}
             </span>
@@ -64,7 +64,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           {CATEGORY_KEYS.map(([key, icon]) => (
             <li
               key={key}
-              className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-4"
+              className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-4"
             >
               <span aria-hidden className="text-2xl">{icon}</span>
               <span className="font-medium">{dict.categories[key]}</span>
@@ -73,7 +73,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </ul>
       </section>
 
-      <section className="border-y border-line bg-white">
+      <section className="border-y border-line bg-surface">
         <div className="mx-auto max-w-5xl px-4 py-12">
           <h2 className="text-2xl font-bold">{dict.howItWorks.title}</h2>
           <ol className="mt-6 grid gap-6 sm:grid-cols-3">
@@ -97,9 +97,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <p className="mt-2 text-muted">{dict.pricing.subtitle}</p>
         <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
           {RENTAL_PERIODS.map((days) => (
-            <li key={days} data-testid={`price-${days}`} className="rounded-xl border border-line bg-white p-4">
+            <li key={days} data-testid={`price-${days}`} className="rounded-xl border border-line bg-surface p-4">
               <p className="text-sm text-muted">{fill(dict.pricing.days, { days })}</p>
-              <p className="mt-1 text-2xl font-bold text-brand">
+              <p className="mt-1 text-2xl font-bold text-brand-text">
                 {RENTAL_RATES[days].percent}%{" "}
                 <span className="text-sm font-normal text-muted">{dict.pricing.ofMrp}</span>
               </p>
