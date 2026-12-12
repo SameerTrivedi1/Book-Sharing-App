@@ -19,6 +19,7 @@ The free plan is enough for building and testing.
 2. Open this file on GitHub, click **Raw**, and copy everything:
    `supabase/migrations/20261212000000_profiles.sql`
 3. Paste it into the editor and click **Run**. You should see "Success. No rows returned".
+   Do the same, in order, for every other file in `supabase/migrations/` (the oldest date first).
 4. Check: **Table Editor** now shows a table called `profiles`.
 
 ## 3. Tell Supabase where the app lives
