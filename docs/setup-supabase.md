@@ -5,12 +5,14 @@ The free plan is enough for building and testing.
 
 ## 1. Create the account and project
 1. Go to https://supabase.com and click **Start your project**. Signing in with GitHub is easiest.
-2. Click **New project** and fill in:
+2. Supabase first asks you to **create an organization** (a folder that holds your projects).
+   Name it anything (for example "BookShare Kanpur"), choose **Personal** and the **Free** plan, then click **Create organization**.
+3. Click **New project** and fill in:
    - **Name:** `bookshare-kanpur` (anything works)
    - **Database password:** click **Generate a password**, then save it somewhere safe (a password manager or a note only you can see). You won't need to send it to anyone.
    - **Region:** **South Asia (Mumbai)**, the closest to Kanpur, so the app feels fast.
    - **Plan:** Free.
-3. Click **Create new project** and wait a minute or two while it sets up.
+4. Click **Create new project** and wait a minute or two while it sets up.
 
 ## 2. Create the profiles table
 1. In the left menu, open **SQL Editor** and click **New query**.
