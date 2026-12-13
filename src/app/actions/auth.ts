@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { refresh, revalidatePath } from "next/cache";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/server";
 import { createEmailLinkClient } from "@/lib/supabase/email-links";
@@ -156,6 +157,10 @@ export async function saveProfile(_prev: FormState, formData: FormData): Promise
   if (error) return { error: "generic", values: input };
 
   // Switching the preferred language also switches the site to it.
+  // Pages that depend on the profile (such as "List a book") must not show an old copy,
+  // even when the person goes back to them.
+  revalidatePath("/", "layout");
+  refresh();
   if (checked.value.language !== lang) redirect(`/${checked.value.language}/profile?saved=1`);
   return { done: "saved", values: { ...input, phone: checked.value.phone ?? "" } };
 }

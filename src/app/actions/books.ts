@@ -45,7 +45,7 @@ export async function createBook(_prev: BookFormState, formData: FormData): Prom
   const { error } = await supabase.from("books").insert(result.book);
   if (error) return { error: "generic", values };
 
-  revalidatePath(`/${lang}/my-books`);
+  revalidatePath("/", "layout");
   redirect(`/${lang}/my-books?added=1`);
 }
 
@@ -61,6 +61,7 @@ export async function deleteBook(formData: FormData): Promise<void> {
   if (book) {
     await supabase.from("books").delete().eq("id", id).eq("owner_id", auth.user.id);
     await supabase.storage.from("book-photos").remove(book.photos);
+    revalidatePath("/", "layout");
   }
   redirect(`/${lang}/my-books?removed=1`);
 }
@@ -73,5 +74,6 @@ export async function reviewBook(formData: FormData): Promise<void> {
   const reason = text(formData, "reason").trim().slice(0, REASON_MAX);
   const supabase = await createClient();
   const { error } = await supabase.rpc("review_book", { book_id: id, approve, reason: reason || null });
+  if (!error) revalidatePath("/", "layout");
   redirect(`/${lang}/admin/books?${error ? "failed=1" : approve ? "approved=1" : "rejected=1"}`);
 }

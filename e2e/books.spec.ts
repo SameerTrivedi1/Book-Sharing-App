@@ -118,6 +118,15 @@ test("owners must add their area and phone before listing", async ({ page }) => 
   await expect(page.getByText("Before you list a book, add your area and phone number")).toBeVisible();
   await page.getByRole("link", { name: "Complete my profile" }).click();
   await expect(page).toHaveURL(/\/en\/profile$/);
+  await field(page, "Area in Kanpur").selectOption("kakadeo");
+  await field(page, "Mobile number").fill("9876543210");
+  await page.getByRole("button", { name: "Save changes" }).filter({ visible: true }).click();
+  await expect(page.getByText("Saved.")).toBeVisible();
+  // Going back shows the form now, not the old message.
+  await page.goBack();
+  await expect(page).toHaveURL(/\/en\/books\/new$/);
+  await expect(field(page, "Book title")).toBeVisible();
+  await expect(page.getByText("Before you list a book")).toHaveCount(0);
 });
 
 test("the list-a-book form works in Hindi", async ({ page }) => {
