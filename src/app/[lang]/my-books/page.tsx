@@ -44,7 +44,7 @@ async function MyBooksContent({ lang, dict, searchParams }: {
         <ul className="space-y-3">
           {books.map((book) => (
             <li key={book.id} className="rounded-xl border border-line bg-surface p-4" data-testid="my-book">
-              <BookSummary book={book} dict={dict} />
+              <Link href={`/${lang}/books/${book.id}`} className="block hover:opacity-90"><BookSummary book={book} dict={dict} /></Link>
               <details className="mt-3 text-sm">
                 <summary className="cursor-pointer text-muted hover:text-ink">{t.remove}</summary>
                 <form action={deleteBook} className="mt-2 flex flex-wrap items-center gap-3">

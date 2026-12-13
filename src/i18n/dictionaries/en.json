@@ -27,8 +27,7 @@
     "title": "Rent books from readers in Kanpur",
     "subtitle": "Read any book for 10 to 25% of its cover price. Got books on your shelf? List them and earn every time someone reads them.",
     "browseCta": "Browse books",
-    "listCta": "List your books",
-    "comingSoon": "Coming soon"
+    "listCta": "List your books"
   },
   "categories": {
     "title": "Browse by category",
@@ -243,5 +242,43 @@
       "generic": "Something went wrong. Please try again."
     },
     "listedByNoArea": "Listed by {name}"
+  },
+  "browse": {
+    "title": "Browse books",
+    "subtitle": "Books listed by readers across Kanpur.",
+    "searchLabel": "Search by title or author",
+    "searchPlaceholder": "Title or author",
+    "search": "Search",
+    "category": "Category",
+    "allCategories": "All categories",
+    "area": "Area",
+    "allAreas": "All of Kanpur",
+    "clear": "Clear filters",
+    "count": "{count} books",
+    "countOne": "1 book",
+    "countMore": "{count}+ books",
+    "empty": "No books match yet. Try fewer words or another category.",
+    "emptyAll": "No books are live yet. Be the first to list one!",
+    "from": "from ₹{fee}",
+    "more": "Next",
+    "previous": "Previous",
+    "inArea": "in {area}"
+  },
+  "book": {
+    "back": "All books",
+    "by": "by {author}",
+    "condition": "Condition",
+    "category": "Category",
+    "area": "Area",
+    "mrp": "MRP (printed price)",
+    "rentTitle": "Rent it",
+    "period": "{days} days",
+    "deposit": "Refundable deposit: ₹{amount}",
+    "depositNote": "You get the deposit back when the book is returned. It gets smaller as you return books on time. Delivery is charged separately.",
+    "rentSoon": "Renting opens soon",
+    "rentSoonNote": "You'll be able to rent this book in the next update.",
+    "ownBook": "This is your book.",
+    "photo": "Photo {n} of {total}",
+    "notLive": "Only you can see this page until the book is approved."
   }
 }

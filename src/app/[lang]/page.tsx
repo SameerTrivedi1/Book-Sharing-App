@@ -28,21 +28,19 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             {dict.hero.title}
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">{dict.hero.subtitle}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <span
-              aria-disabled="true"
-              className="rounded-lg bg-brand px-5 py-3 font-semibold text-white opacity-90"
-            >
+          <form action={`/${lang}/books`} className="mt-8 flex max-w-xl gap-2" role="search">
+            <input name="q" type="search" aria-label={dict.browse.searchLabel} placeholder={dict.browse.searchPlaceholder}
+              className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30" />
+            <button type="submit" className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">{dict.browse.search}</button>
+          </form>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link href={`/${lang}/books`} className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
               {dict.hero.browseCta}
-            </span>
-            <span
-              aria-disabled="true"
-              className="rounded-lg border border-brand-text px-5 py-3 font-semibold text-brand-text"
-            >
+            </Link>
+            <Link href={`/${lang}/books/new`} className="rounded-lg border border-brand-text px-5 py-3 font-semibold text-brand-text">
               {dict.hero.listCta}
-            </span>
+            </Link>
           </div>
-          <p className="mt-3 text-sm text-muted">{dict.hero.comingSoon}</p>
         </div>
       </section>
 
@@ -50,12 +48,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <h2 className="text-2xl font-bold">{dict.categories.title}</h2>
         <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {CATEGORIES.map(([key, icon]) => (
-            <li
-              key={key}
-              className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-4"
-            >
-              <span aria-hidden className="text-2xl">{icon}</span>
-              <span className="font-medium">{dict.categories[key]}</span>
+            <li key={key}>
+              <Link href={`/${lang}/books?category=${key}`}
+                className="flex h-full items-center gap-3 rounded-xl border border-line bg-surface px-4 py-4 hover:border-brand">
+                <span aria-hidden className="text-2xl">{icon}</span>
+                <span className="font-medium">{dict.categories[key]}</span>
+              </Link>
             </li>
           ))}
         </ul>

@@ -20,8 +20,14 @@ export default function SiteHeader({ lang, dict }: { lang: Locale; dict: Diction
           </span>
         </Link>
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <ThemeToggle label={dict.nav.theme} lightLabel={dict.nav.light} darkLabel={dict.nav.dark} />
-          <LanguageSwitch lang={lang} label={dict.nav.language} />
+          {/* These read the page address, which pages like a book's own page only know when
+              someone visits; the placeholders keep the header steady until then. */}
+          <Suspense fallback={<span aria-hidden className="block h-9 w-[74px] rounded-full border border-line" />}>
+            <ThemeToggle label={dict.nav.theme} lightLabel={dict.nav.light} darkLabel={dict.nav.dark} />
+          </Suspense>
+          <Suspense fallback={<span aria-hidden className="block h-9 w-[118px] rounded-full border border-line" />}>
+            <LanguageSwitch lang={lang} label={dict.nav.language} />
+          </Suspense>
           <Suspense fallback={<AccountLinkPlaceholder />}>
             <AccountLink lang={lang} dict={dict} />
           </Suspense>
