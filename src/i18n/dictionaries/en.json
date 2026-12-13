@@ -241,7 +241,8 @@
       "profileIncomplete": "Add your area and phone number to your profile first.",
       "generic": "Something went wrong. Please try again."
     },
-    "listedByNoArea": "Listed by {name}"
+    "listedByNoArea": "Listed by {name}",
+    "adminWaiting": "{count} waiting for your approval. Check new books →"
   },
   "browse": {
     "title": "Browse books",

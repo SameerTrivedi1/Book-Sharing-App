@@ -74,3 +74,10 @@ export async function getBook(id: string): Promise<Book | null> {
   const { data } = await supabase.from("books").select(BOOK_COLUMNS).eq("id", id).maybeSingle();
   return (data as Book | null) ?? null;
 }
+
+/** How many books are waiting for an admin. Admins only (others get 0, because of RLS). */
+export async function countPendingBooks(): Promise<number> {
+  const supabase = await createClient();
+  const { count } = await supabase.from("books").select("id", { count: "exact", head: true }).eq("status", "pending");
+  return count ?? 0;
+}

@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
-import { getCurrentUser } from "@/lib/auth";
-import { getMyBooks } from "@/lib/book-data";
+import { getCurrentProfile } from "@/lib/auth";
+import { countPendingBooks, getMyBooks } from "@/lib/book-data";
+import { fill } from "@/lib/format";
 import { deleteBook } from "@/app/actions/books";
 import BookSummary from "@/components/BookSummary";
 import FormMessage from "@/components/forms/FormMessage";
@@ -29,15 +30,25 @@ async function MyBooksContent({ lang, dict, searchParams }: {
   dict: Dictionary;
   searchParams: PageProps<"/[lang]/my-books">["searchParams"];
 }) {
-  const user = await getCurrentUser();
+  const user = await getCurrentProfile();
   if (!user) redirect(`/${lang}/login?next=/${lang}/my-books`);
-  const [books, query] = await Promise.all([getMyBooks(user.id), searchParams]);
+  const [books, query, waiting] = await Promise.all([
+    getMyBooks(user.id),
+    searchParams,
+    user.is_admin ? countPendingBooks() : Promise.resolve(0),
+  ]);
   const t = dict.books;
   const notice = query.added ? t.added : query.removed ? t.removed : null;
 
   return (
     <div className="space-y-4">
       {notice ? <FormMessage kind="success">{notice}</FormMessage> : null}
+      {waiting > 0 ? (
+        <Link href={`/${lang}/admin/books`} data-testid="admin-waiting"
+          className="block rounded-lg border border-brand bg-brand-soft px-4 py-3 text-sm font-medium hover:underline">
+          {fill(t.adminWaiting, { count: waiting })}
+        </Link>
+      ) : null}
       {books.length === 0 ? (
         <p className="rounded-xl border border-dashed border-line px-4 py-10 text-center text-muted">{t.empty}</p>
       ) : (

@@ -150,3 +150,27 @@ test("people who aren't logged in are asked to log in first", async ({ page }) =
   await page.goto("/en/books/new");
   await expect(page).toHaveURL(/\/en\/login\?next=/);
 });
+
+test("an admin who lists a book is pointed straight to the approval page", async ({ page }) => {
+  const admin = await newUser("admin-owner", { admin: true });
+  const title = uniqueTitle("Admin Book");
+  await logIn(page, admin.email, "/en/books/new");
+  await fillBook(page, title);
+  await addPhotos(page, 1);
+  await submit(page).click();
+  await expect(page).toHaveURL(/\/en\/my-books\?added=1$/);
+  await page.getByTestId("admin-waiting").click();
+  await expect(page).toHaveURL(/\/en\/admin\/books$/);
+  await expect(page.getByTestId("pending-book").filter({ hasText: title })).toBeVisible();
+});
+
+test("people who aren't admins don't see the approval link", async ({ page }) => {
+  const owner = await newUser("plain-owner", { profile: true });
+  const title = uniqueTitle("Plain Book");
+  await logIn(page, owner.email, "/en/books/new");
+  await fillBook(page, title);
+  await addPhotos(page, 1);
+  await submit(page).click();
+  await expect(page).toHaveURL(/\/en\/my-books\?added=1$/);
+  await expect(page.getByTestId("admin-waiting")).toHaveCount(0);
+});
