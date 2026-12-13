@@ -22,7 +22,8 @@
     "account": "Account",
     "myBooks": "My books",
     "admin": "Check new books",
-    "requests": "Rental requests"
+    "requests": "Rental requests",
+    "payments": "Check payments"
   },
   "hero": {
     "title": "Rent books from readers in Kanpur",
@@ -292,7 +293,7 @@
     "profileFirst": "Add your area and phone number to your profile to rent books.",
     "rentedOut": "Rented out right now. Check back later.",
     "alreadyRequested": "You asked for this book. Waiting for the owner to answer.",
-    "alreadyAccepted": "The owner accepted your request. Payment opens soon.",
+    "alreadyAccepted": "The owner accepted your request. Please pay to confirm it.",
     "seeMyRentals": "See my rentals",
     "errors": {
       "not_logged_in": "Please log in first.",
@@ -305,7 +306,8 @@
       "rental_not_found": "We couldn't find that rental.",
       "already_decided": "This request was already answered.",
       "too_late": "It's too late to cancel this rental.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "payment_waiting": "You've sent a payment that's being checked. Wait until it's checked to cancel."
     },
     "myTitle": "My rentals",
     "mySubtitle": "Books you asked to rent, and where each one is.",
@@ -315,7 +317,7 @@
     "cancelled": "Your request was cancelled.",
     "status": {
       "requested": "Waiting for owner",
-      "accepted": "Accepted, payment opens soon",
+      "accepted": "Accepted, please pay",
       "declined": "Declined",
       "cancelled": "Cancelled",
       "paid": "Paid",
@@ -344,5 +346,60 @@
     "waitingOwner": "{count} rental requests waiting for your answer →",
     "rentedOutBadge": "Rented out",
     "declineConfirm": "Decline request"
+  },
+  "pay": {
+    "title": "Pay for your rental",
+    "amount": "Amount to pay",
+    "breakdown": "Rental fee ₹{fee} + refundable deposit ₹{deposit}",
+    "step1": "1. Pay ₹{amount} to this UPI ID",
+    "upiId": "UPI ID",
+    "payee": "Name",
+    "note": "Write this in the payment note: {code}",
+    "openApp": "Pay with a UPI app",
+    "openAppHint": "Opens Google Pay, PhonePe, Paytm or your bank's app on this phone.",
+    "scan": "Or scan this QR code with any UPI app:",
+    "copy": "Copy",
+    "copied": "Copied",
+    "step2": "2. Type the UPI reference number",
+    "referenceLabel": "12-digit UPI reference number (UTR)",
+    "referenceHint": "Find it in your payment app, on the payment's details screen. It's 12 digits, e.g. 4123 5678 9012.",
+    "submit": "I've paid, send reference",
+    "afterSubmit": "We'll check our account and confirm your payment, usually within a few hours.",
+    "notSetUp": "Payments aren't switched on yet. Please check back soon.",
+    "waitingCheck": "Thanks! We're checking your payment (reference {reference}).",
+    "notReceived": "We couldn't find your payment (reference {reference}). {note} Please check the reference and send it again.",
+    "paidDone": "Paid. Thank you! We'll arrange delivery.",
+    "payNow": "Pay ₹{amount}",
+    "checking": "Payment being checked",
+    "paidNotice": "Thanks! We'll confirm your payment soon.",
+    "errors": {
+      "bad_reference": "That doesn't look like a UPI reference. It should be 12 digits.",
+      "rental_not_found": "We couldn't find that rental.",
+      "not_payable": "This rental can't be paid right now.",
+      "already_submitted": "You've already sent a payment for this rental.",
+      "reference_used": "That UPI reference was already used. Please check the number.",
+      "not_admin": "Only admins can do that.",
+      "payment_not_found": "We couldn't find that payment.",
+      "already_checked": "This payment was already checked.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "adminTitle": "Check payments",
+    "adminSubtitle": "Open your bank or UPI app, find each payment by its reference number, then confirm it.",
+    "adminEmpty": "No payments waiting to be checked.",
+    "reference": "Reference {reference}",
+    "fromRenter": "From {name} for “{title}”",
+    "received": "Received",
+    "notReceivedButton": "Not received",
+    "notReceivedReason": "Note for the reader (optional)",
+    "notReceivedHint": "For example: amount was ₹100 short.",
+    "notReceivedConfirm": "Mark as not received",
+    "confirmedNote": "Payment confirmed. The rental is now paid.",
+    "rejectedNote": "Marked as not received. The reader will be asked to check it.",
+    "record": "Payment record",
+    "recordEmpty": "No checked payments yet.",
+    "totals": "Received ₹{received}: fees ₹{fees} (owners ₹{owners}, platform ₹{platform}) and deposits ₹{deposits}.",
+    "statusConfirmed": "Confirmed",
+    "statusRejected": "Not received",
+    "adminWaiting": "{count} payments waiting to be checked →"
   }
 }

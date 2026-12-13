@@ -54,7 +54,7 @@ test("a reader asks to rent a book and the owner accepts", async ({ page, browse
   await expect(ownerPage.getByText("Accepted. The book is now promised to this reader.")).toBeVisible();
 
   await page.goto("/en/rentals");
-  await expect(page.getByTestId("rental").filter({ hasText: title }).getByText("Accepted, payment opens soon")).toBeVisible();
+  await expect(page.getByTestId("rental").filter({ hasText: title }).getByText("Accepted, please pay")).toBeVisible();
 
   // Everyone else now sees it as rented out.
   const other = await newUser("Other", { profile: true });

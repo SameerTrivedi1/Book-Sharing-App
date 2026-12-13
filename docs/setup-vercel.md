@@ -38,3 +38,10 @@ The free **Hobby** plan is fine while we build and test.
 ## 4. Try it
 Open the address on your phone. Sign up with your real email, click the confirmation link in the email, and fill in your profile.
 Then send Claude the address.
+
+## Add your UPI ID (Feature 6, payments)
+Readers pay the platform by UPI. Until this is set, the pay page says payments aren't switched on yet.
+1. In Vercel, open the project, then **Settings → Environment Variables**.
+2. Add `UPI_ID` with your UPI ID (for example `yourname@okaxis`).
+3. Add `UPI_NAME` with the name readers should see (for example `BookShare Kanpur`).
+4. Save, then open **Deployments**, click **⋯** on the top (newest) deployment and choose **Redeploy**, so the site picks up the new settings.

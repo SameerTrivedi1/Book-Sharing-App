@@ -5,6 +5,8 @@ import { hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { getCurrentUser } from "@/lib/auth";
 import { getMyRentals } from "@/lib/rental-data";
+import { getLatestPayments } from "@/lib/payment-data";
+import { fill } from "@/lib/format";
 import { cancelRental } from "@/app/actions/rentals";
 import RentalRow from "@/components/RentalRow";
 import FormMessage from "@/components/forms/FormMessage";
@@ -32,12 +34,14 @@ async function Content({ lang, dict, searchParams }: {
   const user = await getCurrentUser();
   if (!user) redirect(`/${lang}/login?next=/${lang}/rentals`);
   const [rentals, query] = await Promise.all([getMyRentals(user.id), searchParams]);
+  const payments = await getLatestPayments(rentals.filter((r) => r.status === "accepted").map((r) => r.id));
   const t = dict.rent;
   const errorKey = typeof query.error === "string" ? query.error : null;
   const message = errorKey
     ? { kind: "error" as const, text: (t.errors as Record<string, string>)[errorKey] ?? t.errors.generic }
     : query.requested ? { kind: "success" as const, text: t.requested }
     : query.cancelled ? { kind: "success" as const, text: t.cancelled }
+    : query.paid ? { kind: "success" as const, text: dict.pay.paidNotice }
     : null;
 
   return (
@@ -49,6 +53,15 @@ async function Content({ lang, dict, searchParams }: {
         <ul className="space-y-3">
           {rentals.map((rental) => (
             <RentalRow key={rental.id} rental={rental} lang={lang} dict={dict}>
+              {rental.status === "accepted" ? (
+                payments.get(rental.id)?.status === "submitted" ? (
+                  <p className="mt-3 rounded-lg bg-brand-soft px-4 py-2.5 text-sm font-medium">{dict.pay.checking}</p>
+                ) : (
+                  <Link href={`/${lang}/rentals/${rental.id}/pay`} className={buttonClass + " mt-3 w-full"}>
+                    {fill(dict.pay.payNow, { amount: rental.fee + rental.deposit })}
+                  </Link>
+                )
+              ) : null}
               {rental.status === "requested" || rental.status === "accepted" ? (
                 <details className="mt-3 text-sm">
                   <summary className="cursor-pointer text-muted hover:text-ink">{t.cancel}</summary>

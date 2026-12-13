@@ -14,7 +14,7 @@ const text = (formData: FormData, key: string) => String(formData.get(key) ?? ""
 
 // Error names raised by the database functions, which the pages translate.
 const KNOWN_ERRORS = ["not_logged_in", "bad_period", "book_not_found", "own_book", "not_available", "profile_incomplete",
-  "already_requested", "rental_not_found", "already_decided", "too_late"] as const;
+  "already_requested", "rental_not_found", "already_decided", "too_late", "payment_waiting"] as const;
 function errorName(message: string | undefined): string {
   return KNOWN_ERRORS.find((name) => message?.includes(name)) ?? "generic";
 }

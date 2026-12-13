@@ -66,3 +66,11 @@ export async function countOpenRequests(ownerId: string): Promise<number> {
     .eq("status", "requested");
   return count ?? 0;
 }
+
+/** One rental the person is part of (as reader, owner or admin), or null. */
+export async function getRental(id: string): Promise<Rental | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const supabase = await createClient();
+  const { data } = await supabase.from("rentals").select(COLUMNS).eq("id", id).maybeSingle();
+  return (data as unknown as Rental | null) ?? null;
+}

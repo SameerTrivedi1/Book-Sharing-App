@@ -52,7 +52,10 @@ async function ProfileContent({
         <Link href={`/${lang}/rentals`} className={quietButtonClass}>{dict.nav.myRentals}</Link>
         <Link href={`/${lang}/requests`} className={quietButtonClass}>{dict.nav.requests}</Link>
         {profile.is_admin ? (
-          <Link href={`/${lang}/admin/books`} className={quietButtonClass + " sm:col-span-2"}>{dict.nav.admin}</Link>
+          <>
+            <Link href={`/${lang}/admin/books`} className={quietButtonClass}>{dict.nav.admin}</Link>
+            <Link href={`/${lang}/admin/payments`} className={quietButtonClass}>{dict.nav.payments}</Link>
+          </>
         ) : null}
       </nav>
       <form action={logOut} className="mt-6 border-t border-line pt-6">
