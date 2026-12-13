@@ -128,7 +128,8 @@
     "errors": {
       "areaInvalid": "Please choose an area from the list.",
       "phoneInvalid": "Enter a 10-digit Indian mobile number, for example 9876543210."
-    }
+    },
+    "phonePlaceholder": "Type your 10-digit number"
   },
   "areas": {
     "kakadeo": "Kakadeo",

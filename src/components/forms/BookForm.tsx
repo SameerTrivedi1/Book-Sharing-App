@@ -116,7 +116,7 @@ export default function BookForm({ lang, dict, userId }: { lang: Locale; dict: D
       <Field id={uid + "mrp"} label={t.mrpLabel} hint={t.mrpHint} error={err(f.mrp)}>
         <div className="relative">
           <span aria-hidden className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-muted">₹</span>
-          <input id={uid + "mrp"} name="mrp" inputMode="numeric" placeholder="350" defaultValue={v.mrp}
+          <input id={uid + "mrp"} name="mrp" inputMode="numeric" defaultValue={v.mrp}
             onChange={(e) => setMrp(e.target.value)} aria-invalid={!!f.mrp} className={inputClass + " pl-7"} />
         </div>
       </Field>

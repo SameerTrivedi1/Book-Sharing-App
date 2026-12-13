@@ -70,7 +70,7 @@ export default function ProfileForm({
       </Field>
       <Field id={uid + "phone"} label={t.phone} hint={t.phoneHint} error={err(f.phone)}>
         <input id={uid + "phone"} name="phone" type="tel" inputMode="tel" autoComplete="tel-national"
-          placeholder="98765 43210" defaultValue={v.phone} aria-invalid={!!f.phone} className={inputClass} />
+          placeholder={t.phonePlaceholder} defaultValue={v.phone} aria-invalid={!!f.phone} className={inputClass} />
       </Field>
       <fieldset>
         <legend className="mb-1 block text-sm font-medium">{t.language}</legend>
