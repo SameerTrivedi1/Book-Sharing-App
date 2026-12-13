@@ -39,3 +39,16 @@ describe("splitFee", () => {
     }
   });
 });
+
+import { depositFor } from "./pricing";
+
+describe("depositFor", () => {
+  it("is the full MRP for new renters", () => {
+    expect(depositFor(499, 0)).toBe(499);
+    expect(depositFor(499, 2)).toBe(499);
+  });
+  it("halves after 3 clean returns", () => {
+    expect(depositFor(499, 3)).toBe(250);
+    expect(depositFor(600, 10)).toBe(300);
+  });
+});

@@ -9,6 +9,7 @@ export type Profile = {
   phone: string | null;
   language: "en" | "hi";
   is_admin: boolean;
+  clean_returns: number;
 };
 
 /** The logged-in visitor, or null. Reads cookies, so call it inside <Suspense>. */
@@ -25,7 +26,7 @@ export async function getCurrentProfile(): Promise<Profile | null> {
   if (!auth.user) return null;
   const { data } = await supabase
     .from("profiles")
-    .select("id, full_name, area, phone, language, is_admin")
+    .select("id, full_name, area, phone, language, is_admin, clean_returns")
     .eq("id", auth.user.id)
     .single();
   if (!data) return null;

@@ -49,6 +49,8 @@ async function ProfileContent({
       <nav className="mt-6 grid gap-2 border-t border-line pt-6 sm:grid-cols-2">
         <Link href={`/${lang}/my-books`} className={quietButtonClass}>{dict.nav.myBooks}</Link>
         <Link href={`/${lang}/books/new`} className={quietButtonClass}>{dict.nav.listBook}</Link>
+        <Link href={`/${lang}/rentals`} className={quietButtonClass}>{dict.nav.myRentals}</Link>
+        <Link href={`/${lang}/requests`} className={quietButtonClass}>{dict.nav.requests}</Link>
         {profile.is_admin ? (
           <Link href={`/${lang}/admin/books`} className={quietButtonClass + " sm:col-span-2"}>{dict.nav.admin}</Link>
         ) : null}

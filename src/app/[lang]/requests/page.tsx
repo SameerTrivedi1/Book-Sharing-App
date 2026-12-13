@@ -1,0 +1,88 @@
+import { Suspense } from "react";
+import { notFound, redirect } from "next/navigation";
+import { hasLocale, type Locale } from "@/i18n/config";
+import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
+import { isArea } from "@/lib/areas";
+import { getCurrentUser } from "@/lib/auth";
+import { fill } from "@/lib/format";
+import { getRequestsForOwner } from "@/lib/rental-data";
+import { respondRental } from "@/app/actions/rentals";
+import RentalRow from "@/components/RentalRow";
+import FormMessage from "@/components/forms/FormMessage";
+import { inputClass } from "@/components/forms/Field";
+import PageShell from "@/components/PageShell";
+
+export default async function RequestsPage({ params, searchParams }: PageProps<"/[lang]/requests">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
+  return (
+    <PageShell title={dict.rent.requestsTitle} subtitle={dict.rent.requestsSubtitle}>
+      <Suspense fallback={<p className="text-muted">{dict.auth.working}</p>}>
+        <Content lang={lang} dict={dict} searchParams={searchParams} />
+      </Suspense>
+    </PageShell>
+  );
+}
+
+async function Content({ lang, dict, searchParams }: {
+  lang: Locale;
+  dict: Dictionary;
+  searchParams: PageProps<"/[lang]/requests">["searchParams"];
+}) {
+  const user = await getCurrentUser();
+  if (!user) redirect(`/${lang}/login?next=/${lang}/requests`);
+  const [rentals, query] = await Promise.all([getRequestsForOwner(user.id), searchParams]);
+  const t = dict.rent;
+  const errorKey = typeof query.error === "string" ? query.error : null;
+  const message = errorKey
+    ? { kind: "error" as const, text: (t.errors as Record<string, string>)[errorKey] ?? t.errors.generic }
+    : query.accepted ? { kind: "success" as const, text: t.acceptedNote }
+    : query.declined ? { kind: "success" as const, text: t.declinedNote }
+    : null;
+
+  return (
+    <div className="space-y-4">
+      {message ? <FormMessage kind={message.kind}>{message.text}</FormMessage> : null}
+      {rentals.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-line px-4 py-10 text-center text-muted">{t.requestsEmpty}</p>
+      ) : (
+        <ul className="space-y-3">
+          {rentals.map((rental) => (
+            <RentalRow key={rental.id} rental={rental} lang={lang} dict={dict} detail={
+              <>
+                <p className="mt-1 text-sm text-muted">
+                  👤 {rental.renter_area && isArea(rental.renter_area)
+                    ? fill(t.from, { name: rental.renter_name, area: dict.areas[rental.renter_area] })
+                    : fill(t.fromNoArea, { name: rental.renter_name })}
+                </p>
+                <p className="text-sm font-medium text-leaf">{fill(t.youEarn, { amount: rental.owner_share })}</p>
+              </>
+            }>
+              {rental.status === "requested" ? (
+                <div className="mt-4 grid gap-3 sm:grid-cols-[auto_1fr]">
+                  <form action={respondRental}>
+                    <input type="hidden" name="lang" value={lang} />
+                    <input type="hidden" name="id" value={rental.id} />
+                    <input type="hidden" name="decision" value="accept" />
+                    <button type="submit" className="w-full rounded-lg bg-leaf px-5 py-2.5 font-semibold text-white">{t.accept}</button>
+                  </form>
+                  <form action={respondRental} className="flex flex-col gap-2 sm:flex-row">
+                    <input type="hidden" name="lang" value={lang} />
+                    <input type="hidden" name="id" value={rental.id} />
+                    <input type="hidden" name="decision" value="decline" />
+                    <input name="reason" maxLength={300} aria-label={t.declineReason} placeholder={t.declineHint}
+                      className={inputClass + " sm:flex-1"} />
+                    <button type="submit" className="rounded-lg border border-red-600 px-5 py-2.5 font-semibold text-red-700 dark:text-red-300">
+                      {t.decline}
+                    </button>
+                  </form>
+                </div>
+              ) : null}
+            </RentalRow>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

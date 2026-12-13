@@ -16,6 +16,7 @@ export type Book = {
   status: BookStatus;
   reject_reason: string | null;
   area: string | null;
+  is_available: boolean;
   created_at: string;
 };
 
@@ -23,7 +24,7 @@ export type BookWithOwner = Book & {
   owner: { full_name: string; area: string | null; phone: string | null } | null;
 };
 
-const BOOK_COLUMNS = "id, owner_id, title, author, category, mrp, condition, photos, status, reject_reason, area, created_at";
+const BOOK_COLUMNS = "id, owner_id, title, author, category, mrp, condition, photos, status, reject_reason, area, is_available, created_at";
 
 /** The web address of a photo in the public "book-photos" storage bucket. */
 export function photoUrl(path: string): string {

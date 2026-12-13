@@ -1,22 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { adminClient, logIn, newUser, testPhoto } from "./helpers";
+import { adminClient, logIn, newUser, seedBook } from "./helpers";
 
 const unique = (word: string) => `${word} ${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-
-/** Puts a book straight into the practice database, as if an owner listed it and an admin approved it. */
-async function seedBook(ownerId: string, book: { title: string; author: string; category: string; mrp: number; status?: string }) {
-  const admin = adminClient();
-  const path = `${ownerId}/${crypto.randomUUID()}.jpg`;
-  const up = await admin.storage.from("book-photos").upload(path, testPhoto(300, 400), { contentType: "image/jpeg" });
-  expect(up.error).toBeNull();
-  const { data, error } = await admin
-    .from("books")
-    .insert({ owner_id: ownerId, condition: "good", photos: [path], status: "approved", ...book })
-    .select("id")
-    .single();
-  expect(error).toBeNull();
-  return data!.id as string;
-}
 
 test("search by title or author, then open the book and see its prices", async ({ page }) => {
   const owner = await newUser("owner", { profile: true }); // lives in Kakadeo
@@ -46,7 +31,8 @@ test("search by title or author, then open the book and see its prices", async (
     await expect(prices.getByText(`₹${fee}`, { exact: true })).toBeVisible();
   }
   await expect(page.getByText("Refundable deposit: ₹400")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Renting opens soon" })).toBeDisabled();
+  // Visitors are asked to log in before renting.
+  await expect(page.getByRole("link", { name: "Log in to rent" })).toBeVisible();
 });
 
 test("filter by category from the home page, then by area", async ({ page }) => {

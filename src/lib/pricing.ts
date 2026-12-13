@@ -29,3 +29,11 @@ export function splitFee(fee: number): { owner: number; platform: number } {
   const owner = Math.round((fee * OWNER_SHARE_PERCENT) / 100);
   return { owner, platform: fee - owner };
 }
+
+/** After this many clean returns, a renter pays only half the MRP as deposit. */
+export const CLEAN_RETURNS_FOR_HALF_DEPOSIT = 3;
+
+/** Refundable deposit: the full MRP for new renters, half after 3 clean returns. */
+export function depositFor(mrp: number, cleanReturns: number): number {
+  return cleanReturns >= CLEAN_RETURNS_FOR_HALF_DEPOSIT ? Math.round(mrp * 0.5) : mrp;
+}

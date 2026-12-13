@@ -138,3 +138,19 @@ export function testPhoto(width = 1200, height = 1600, rgb: [number, number, num
     chunk("IEND", Buffer.alloc(0)),
   ]);
 }
+
+/** Puts a book straight into the practice database, as if an owner listed it and an admin approved it. */
+export async function seedBook(ownerId: string, book: { title: string; author: string; category: string; mrp: number; status?: string }) {
+  const admin = adminClient();
+  const path = `${ownerId}/${crypto.randomUUID()}.jpg`;
+  const up = await admin.storage.from("book-photos").upload(path, testPhoto(300, 400), { contentType: "image/jpeg" });
+  expect(up.error).toBeNull();
+  const { data, error } = await admin
+    .from("books")
+    .insert({ owner_id: ownerId, condition: "good", photos: [path], status: "approved", ...book })
+    .select("id")
+    .single();
+  expect(error).toBeNull();
+  return data!.id as string;
+}
+
