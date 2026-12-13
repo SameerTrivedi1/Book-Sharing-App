@@ -72,23 +72,29 @@ async function AdminBooksContent({ lang, dict, searchParams }: {
                   ))}
                 </div>
               ) : null}
-              <div className="mt-4 grid gap-3 sm:grid-cols-[auto_1fr]">
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <form action={reviewBook}>
                   <input type="hidden" name="lang" value={lang} />
                   <input type="hidden" name="id" value={book.id} />
                   <input type="hidden" name="decision" value="approve" />
                   <button type="submit" className="w-full rounded-lg bg-leaf px-5 py-2.5 font-semibold text-white">{t.approve}</button>
                 </form>
-                <form action={reviewBook} className="flex flex-col gap-2 sm:flex-row">
-                  <input type="hidden" name="lang" value={lang} />
-                  <input type="hidden" name="id" value={book.id} />
-                  <input type="hidden" name="decision" value="reject" />
-                  <input name="reason" required maxLength={300} aria-label={t.rejectReason} placeholder={t.rejectReasonHint}
-                    className={inputClass + " sm:flex-1"} />
-                  <button type="submit" className="rounded-lg border border-red-600 px-5 py-2.5 font-semibold text-red-700 dark:text-red-300">
-                    {t.reject}
-                  </button>
-                </form>
+                {/* The reason box only opens after choosing Reject, so it's clear what it's for. */}
+                <details className="group sm:contents">
+                  <summary className="cursor-pointer list-none rounded-lg border border-red-600 px-5 py-2.5 text-center font-semibold text-red-700 dark:text-red-300 [&::-webkit-details-marker]:hidden group-open:hidden">{t.reject}</summary>
+                  <form action={reviewBook} className="mt-3 space-y-2 sm:col-span-2 sm:mt-0">
+                    <input type="hidden" name="lang" value={lang} />
+                    <input type="hidden" name="id" value={book.id} />
+                    <input type="hidden" name="decision" value="reject" />
+                    <label className="block text-sm font-medium">
+                      {t.rejectReason}
+                      <input name="reason" required maxLength={300} placeholder={t.rejectReasonHint} className={inputClass + " mt-1"} />
+                    </label>
+                    <button type="submit" className="w-full rounded-lg bg-red-600 px-5 py-2.5 font-semibold text-white">
+                      {t.rejectConfirm}
+                    </button>
+                  </form>
+                </details>
               </div>
             </li>
           ))}

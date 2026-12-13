@@ -82,8 +82,10 @@ test("a rejected book shows the owner the admin's reason", async ({ page, browse
   const adminPage = await (await browser.newContext()).newPage();
   await logIn(adminPage, admin.email, "/en/admin/books");
   const pending = adminPage.getByTestId("pending-book").filter({ hasText: title });
+  await expect(pending.getByLabel("Reason for rejecting")).toBeHidden();
+  await pending.getByText("Reject", { exact: true }).click();
   await pending.getByLabel("Reason for rejecting").fill("Photos are blurry, please retake them.");
-  await pending.getByRole("button", { name: "Reject" }).click();
+  await pending.getByRole("button", { name: "Reject book" }).click();
   await expect(adminPage.getByText("Book rejected. The owner will see your reason.")).toBeVisible();
 
   await page.reload();

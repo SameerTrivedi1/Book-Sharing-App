@@ -82,8 +82,11 @@ test("accepting one reader declines the others, and a decline can give a reason"
   await ownerPage.getByTestId("rental").filter({ hasText: first }).filter({ hasText: "Amit" }).getByRole("button", { name: "Accept" }).click();
   await expect(ownerPage.getByText("Accepted.")).toBeVisible();
   const nehaB = ownerPage.getByTestId("rental").filter({ hasText: second });
+  // The reason box only appears after choosing Decline.
+  await expect(nehaB.getByLabel("Reason for declining (optional)")).toBeHidden();
+  await nehaB.getByText("Decline", { exact: true }).click();
   await nehaB.getByLabel("Reason for declining (optional)").fill("I'm reading it myself this month.");
-  await nehaB.getByRole("button", { name: "Decline" }).click();
+  await nehaB.getByRole("button", { name: "Decline request" }).click();
   await expect(ownerPage.getByText("Declined. The reader will see it on their rentals page.")).toBeVisible();
 
   await nehaPage.reload();

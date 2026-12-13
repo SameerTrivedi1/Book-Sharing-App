@@ -243,7 +243,8 @@
       "generic": "Something went wrong. Please try again."
     },
     "listedByNoArea": "Listed by {name}",
-    "adminWaiting": "{count} waiting for your approval. Check new books →"
+    "adminWaiting": "{count} waiting for your approval. Check new books →",
+    "rejectConfirm": "Reject book"
   },
   "browse": {
     "title": "Browse books",
@@ -341,6 +342,7 @@
     "acceptedNote": "Accepted. The book is now promised to this reader.",
     "declinedNote": "Declined. The reader will see it on their rentals page.",
     "waitingOwner": "{count} rental requests waiting for your answer →",
-    "rentedOutBadge": "Rented out"
+    "rentedOutBadge": "Rented out",
+    "declineConfirm": "Decline request"
   }
 }
