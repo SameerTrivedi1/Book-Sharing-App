@@ -128,7 +128,7 @@ export default function BookForm({ lang, dict, userId }: { lang: Locale; dict: D
 
       <fieldset>
         <legend className="mb-1 block text-sm font-medium">{t.conditionLabel}</legend>
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="grid gap-2">
           {CONDITIONS.map((c) => (
             <label key={c}
               className="flex cursor-pointer gap-2 rounded-lg border border-line bg-surface px-3 py-2.5 has-[:checked]:border-brand has-[:checked]:ring-2 has-[:checked]:ring-brand/30">
