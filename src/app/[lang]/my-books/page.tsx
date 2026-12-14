@@ -5,7 +5,7 @@ import { hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { getCurrentProfile } from "@/lib/auth";
 import { countPendingBooks, getMyBooks } from "@/lib/book-data";
-import { countOpenRequests } from "@/lib/rental-data";
+import { countOpenRequests, countReturnsToSettle, countToHandOver } from "@/lib/rental-data";
 import { countPaymentsToCheck } from "@/lib/payment-data";
 import { fill } from "@/lib/format";
 import { deleteBook } from "@/app/actions/books";
@@ -34,12 +34,14 @@ async function MyBooksContent({ lang, dict, searchParams }: {
 }) {
   const user = await getCurrentProfile();
   if (!user) redirect(`/${lang}/login?next=/${lang}/my-books`);
-  const [books, query, waiting, requests, paymentsWaiting] = await Promise.all([
+  const [books, query, waiting, requests, paymentsWaiting, toHandOver, returnsWaiting] = await Promise.all([
     getMyBooks(user.id),
     searchParams,
     user.is_admin ? countPendingBooks() : Promise.resolve(0),
     countOpenRequests(user.id),
     user.is_admin ? countPaymentsToCheck() : Promise.resolve(0),
+    countToHandOver(user.id),
+    user.is_admin ? countReturnsToSettle() : Promise.resolve(0),
   ]);
   const t = dict.books;
   const notice = query.added ? t.added : query.removed ? t.removed : null;
@@ -51,6 +53,18 @@ async function MyBooksContent({ lang, dict, searchParams }: {
         <Link href={`/${lang}/requests`} data-testid="requests-waiting"
           className="block rounded-lg border border-leaf bg-leaf/10 px-4 py-3 text-sm font-medium hover:underline">
           {fill(dict.rent.waitingOwner, { count: requests })}
+        </Link>
+      ) : null}
+      {toHandOver > 0 ? (
+        <Link href={`/${lang}/requests`} data-testid="handover-waiting"
+          className="block rounded-lg border border-leaf bg-leaf/10 px-4 py-3 text-sm font-medium hover:underline">
+          {fill(dict.track.handoverWaiting, { count: toHandOver })}
+        </Link>
+      ) : null}
+      {returnsWaiting > 0 ? (
+        <Link href={`/${lang}/admin/rentals`} data-testid="returns-waiting"
+          className="block rounded-lg border border-brand bg-brand-soft px-4 py-3 text-sm font-medium hover:underline">
+          {fill(dict.track.returnsWaiting, { count: returnsWaiting })}
         </Link>
       ) : null}
       {paymentsWaiting > 0 ? (

@@ -10,7 +10,8 @@ import { respondRental } from "@/app/actions/rentals";
 import RentalRow from "@/components/RentalRow";
 import FormMessage from "@/components/forms/FormMessage";
 import { inputClass } from "@/components/forms/Field";
-import PageShell from "@/components/PageShell";
+import Link from "next/link";
+import PageShell, { buttonClass, quietButtonClass } from "@/components/PageShell";
 
 export default async function RequestsPage({ params, searchParams }: PageProps<"/[lang]/requests">) {
   const { lang } = await params;
@@ -84,6 +85,13 @@ async function Content({ lang, dict, searchParams }: {
                     </form>
                   </details>
                 </div>
+              ) : null}
+              {rental.status === "paid" || rental.status === "handed_over" ? (
+                <Link href={`/${lang}/rentals/${rental.id}`} className={buttonClass + " mt-3 w-full"}>
+                  {rental.status === "paid" ? dict.track.handoverButton : dict.track.returnButton}
+                </Link>
+              ) : rental.status === "returned" || rental.status === "closed" ? (
+                <Link href={`/${lang}/rentals/${rental.id}`} className={quietButtonClass + " mt-3 w-full"}>{dict.track.open}</Link>
               ) : null}
             </RentalRow>
           ))}

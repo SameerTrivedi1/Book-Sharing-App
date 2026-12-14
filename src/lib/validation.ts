@@ -31,11 +31,19 @@ export function normalizePhone(phone: string): string | null {
   return /^[6-9]\d{9}$/.test(digits) ? digits : null;
 }
 
+/** A UPI ID such as "name@okaxis": null when left empty, undefined when it isn't one. */
+export function normalizeUpiId(value: string): string | null | undefined {
+  const id = value.trim().toLowerCase();
+  if (!id) return null;
+  return /^[a-z0-9._-]{2,255}@[a-z][a-z0-9._-]{1,63}$/.test(id) ? id : undefined;
+}
+
 export type ProfileInput = {
   fullName: string;
   area: string;
   phone: string;
   language: string;
+  upiId?: string;
 };
 
 export type CleanProfile = {
@@ -43,6 +51,7 @@ export type CleanProfile = {
   area: string | null;
   phone: string | null;
   language: "en" | "hi";
+  upi_id: string | null;
 };
 
 export function checkProfile(input: ProfileInput):
@@ -57,6 +66,8 @@ export function checkProfile(input: ProfileInput):
     phone = normalizePhone(input.phone);
     if (!phone) errors.phone = "phoneInvalid";
   }
+  const upiId = normalizeUpiId(input.upiId ?? "");
+  if (upiId === undefined) errors.upiId = "upiInvalid";
   if (Object.keys(errors).length) return { ok: false, errors };
   return {
     ok: true,
@@ -64,6 +75,7 @@ export function checkProfile(input: ProfileInput):
       full_name: input.fullName.trim(),
       area: input.area || null,
       phone,
+      upi_id: upiId ?? null,
       language: hasLocale(input.language) ? input.language : "en",
     },
   };

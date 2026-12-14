@@ -10,6 +10,9 @@ const STYLE: Partial<Record<RentalStatus, string>> = {
   requested: "bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200",
   accepted: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200",
   declined: "bg-red-100 text-red-900 dark:bg-red-950/60 dark:text-red-200",
+  paid: "bg-sky-100 text-sky-900 dark:bg-sky-950/60 dark:text-sky-200",
+  handed_over: "bg-violet-100 text-violet-900 dark:bg-violet-950/60 dark:text-violet-200",
+  returned: "bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200",
 };
 
 /** One rental: the book, the period and price, its status, and any buttons passed in. */

@@ -3,6 +3,7 @@ import {
   authErrorKey,
   checkEmail,
   checkName,
+  normalizeUpiId,
   checkPassword,
   checkProfile,
   normalizePhone,
@@ -47,14 +48,14 @@ describe("checkProfile", () => {
       checkProfile({ fullName: "  Sam T ", area: "kakadeo", phone: "+91 98765 43210", language: "hi" }),
     ).toEqual({
       ok: true,
-      value: { full_name: "Sam T", area: "kakadeo", phone: "9876543210", language: "hi" },
+      value: { full_name: "Sam T", area: "kakadeo", phone: "9876543210", language: "hi", upi_id: null },
     });
   });
   it("allows an empty area and phone", () => {
     const result = checkProfile({ fullName: "Sam", area: "", phone: "", language: "en" });
     expect(result).toEqual({
       ok: true,
-      value: { full_name: "Sam", area: null, phone: null, language: "en" },
+      value: { full_name: "Sam", area: null, phone: null, language: "en", upi_id: null },
     });
   });
   it("reports every problem at once", () => {
@@ -88,5 +89,20 @@ describe("safeNextPath", () => {
     expect(safeNextPath("//evil.example", "/en")).toBe("/en");
     expect(safeNextPath("/\\evil.example", "/en")).toBe("/en");
     expect(safeNextPath(null, "/en")).toBe("/en");
+  });
+});
+
+describe("normalizeUpiId", () => {
+  it("accepts UPI IDs, in lower case", () => {
+    expect(normalizeUpiId(" Sam.Reader@OkAxis ")).toBe("sam.reader@okaxis");
+    expect(normalizeUpiId("9876543210@ybl")).toBe("9876543210@ybl");
+  });
+  it("treats an empty box as no UPI ID", () => {
+    expect(normalizeUpiId("  ")).toBeNull();
+  });
+  it("rejects things that aren't UPI IDs", () => {
+    expect(normalizeUpiId("sam")).toBeUndefined();
+    expect(normalizeUpiId("sam@")).toBeUndefined();
+    expect(normalizeUpiId("s a m@ybl")).toBeUndefined();
   });
 });

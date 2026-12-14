@@ -8,6 +8,8 @@ import AuthCard from "@/components/AuthCard";
 import ProfileForm from "@/components/forms/ProfileForm";
 import Link from "next/link";
 import { quietButtonClass } from "@/components/PageShell";
+import { CLEAN_RETURNS_FOR_HALF_DEPOSIT } from "@/lib/pricing";
+import { fill } from "@/lib/format";
 
 export default async function ProfilePage({ params, searchParams }: PageProps<"/[lang]/profile">) {
   const { lang } = await params;
@@ -46,6 +48,11 @@ async function ProfileContent({
   return (
     <>
       <ProfileForm lang={lang} dict={dict} profile={profile} notice={notice} />
+      <p className="mt-6 rounded-lg bg-brand-soft px-4 py-3 text-sm" data-testid="deposit-level">
+        {profile.clean_returns >= CLEAN_RETURNS_FOR_HALF_DEPOSIT
+          ? fill(dict.profile.depositHalf, { count: profile.clean_returns })
+          : fill(dict.profile.depositFull, { count: profile.clean_returns, left: CLEAN_RETURNS_FOR_HALF_DEPOSIT - profile.clean_returns })}
+      </p>
       <nav className="mt-6 grid gap-2 border-t border-line pt-6 sm:grid-cols-2">
         <Link href={`/${lang}/my-books`} className={quietButtonClass}>{dict.nav.myBooks}</Link>
         <Link href={`/${lang}/books/new`} className={quietButtonClass}>{dict.nav.listBook}</Link>
@@ -55,6 +62,7 @@ async function ProfileContent({
           <>
             <Link href={`/${lang}/admin/books`} className={quietButtonClass}>{dict.nav.admin}</Link>
             <Link href={`/${lang}/admin/payments`} className={quietButtonClass}>{dict.nav.payments}</Link>
+            <Link href={`/${lang}/admin/rentals`} className={quietButtonClass}>{dict.nav.returns}</Link>
           </>
         ) : null}
       </nav>

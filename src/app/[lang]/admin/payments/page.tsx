@@ -96,6 +96,7 @@ async function Content({ lang, dict, searchParams }: {
         <h2 className="text-xl font-bold">{t.record}</h2>
         <p className="mt-1 text-sm" data-testid="payment-totals">
           {fill(t.totals, { received: totals.received, fees: totals.fees, owners: totals.ownersShare, platform: totals.platformShare, deposits: totals.deposits })}
+          {" "}{fill(t.totalsSent, { refunds: totals.refunds, payouts: totals.payouts })}
         </p>
         {record.length === 0 ? (
           <p className="mt-3 text-muted">{t.recordEmpty}</p>
@@ -104,11 +105,14 @@ async function Content({ lang, dict, searchParams }: {
             {record.map((p) => (
               <li key={p.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 text-sm" data-testid="payment-record">
                 <span className="min-w-0 flex-1">
-                  <span className="block font-medium">{p.rental?.book?.title} · {p.rental?.renter_name}</span>
+                  <span className="block font-medium">
+                    {p.kind === "deposit_refund" ? `${t.kindRefund} · ` : p.kind === "owner_payout" ? `${t.kindPayout} · ` : ""}
+                    {p.rental?.book?.title} · {p.rental?.renter_name}
+                  </span>
                   <span className="block text-muted">{when(p.checked_at)} · <span className="font-mono">{p.reference}</span></span>
                 </span>
                 <span className="text-right">
-                  <span className="block font-semibold">₹{p.amount}</span>
+                  <span className="block font-semibold">{p.kind === "rental_payment" ? "" : "− "}₹{p.amount}</span>
                   <span className={"block text-xs font-semibold " + (p.status === "confirmed" ? "text-leaf" : "text-red-700 dark:text-red-300")}>
                     {p.status === "confirmed" ? t.statusConfirmed : t.statusRejected}
                   </span>

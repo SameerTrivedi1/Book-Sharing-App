@@ -36,6 +36,7 @@ export default function ProfileForm({
     area: profile.area ?? "",
     phone: profile.phone ?? "",
     language: profile.language,
+    upiId: profile.upi_id ?? "",
   };
   const f = state.fields ?? {};
   const message = state.error
@@ -71,6 +72,10 @@ export default function ProfileForm({
       <Field id={uid + "phone"} label={t.phone} hint={t.phoneHint} error={err(f.phone)}>
         <input id={uid + "phone"} name="phone" type="tel" inputMode="tel" autoComplete="tel-national"
           placeholder={t.phonePlaceholder} defaultValue={v.phone} aria-invalid={!!f.phone} className={inputClass} />
+      </Field>
+      <Field id={uid + "upiId"} label={t.upiId} hint={t.upiIdHint} error={err(f.upiId)}>
+        <input id={uid + "upiId"} name="upiId" autoComplete="off" autoCapitalize="none" spellCheck={false} maxLength={320}
+          placeholder={t.upiIdPlaceholder} defaultValue={v.upiId} aria-invalid={!!f.upiId} className={inputClass} />
       </Field>
       <fieldset>
         <legend className="mb-1 block text-sm font-medium">{t.language}</legend>

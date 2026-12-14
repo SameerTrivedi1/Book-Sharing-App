@@ -10,7 +10,7 @@ import { fill } from "@/lib/format";
 import { cancelRental } from "@/app/actions/rentals";
 import RentalRow from "@/components/RentalRow";
 import FormMessage from "@/components/forms/FormMessage";
-import PageShell, { buttonClass } from "@/components/PageShell";
+import PageShell, { buttonClass, quietButtonClass } from "@/components/PageShell";
 
 export default async function MyRentalsPage({ params, searchParams }: PageProps<"/[lang]/rentals">) {
   const { lang } = await params;
@@ -61,6 +61,9 @@ async function Content({ lang, dict, searchParams }: {
                     {fill(dict.pay.payNow, { amount: rental.fee + rental.deposit })}
                   </Link>
                 )
+              ) : null}
+              {["paid", "handed_over", "returned", "closed"].includes(rental.status) ? (
+                <Link href={`/${lang}/rentals/${rental.id}`} className={quietButtonClass + " mt-3 w-full"}>{dict.track.open}</Link>
               ) : null}
               {rental.status === "requested" || rental.status === "accepted" ? (
                 <details className="mt-3 text-sm">

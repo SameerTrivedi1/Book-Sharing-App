@@ -145,6 +145,7 @@ export async function saveProfile(_prev: FormState, formData: FormData): Promise
     area: text(formData, "area"),
     phone: text(formData, "phone"),
     language: text(formData, "language"),
+    upiId: text(formData, "upiId"),
   };
   const checked = checkProfile(input);
   if (!checked.ok) return { fields: checked.errors, values: input };
@@ -162,5 +163,5 @@ export async function saveProfile(_prev: FormState, formData: FormData): Promise
   revalidatePath("/", "layout");
   refresh();
   if (checked.value.language !== lang) redirect(`/${checked.value.language}/profile?saved=1`);
-  return { done: "saved", values: { ...input, phone: checked.value.phone ?? "" } };
+  return { done: "saved", values: { ...input, phone: checked.value.phone ?? "", upiId: checked.value.upi_id ?? "" } };
 }

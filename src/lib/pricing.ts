@@ -37,3 +37,42 @@ export const CLEAN_RETURNS_FOR_HALF_DEPOSIT = 3;
 export function depositFor(mrp: number, cleanReturns: number): number {
   return cleanReturns >= CLEAN_RETURNS_FOR_HALF_DEPOSIT ? Math.round(mrp * 0.5) : mrp;
 }
+
+/** Late returns cost 2% of MRP for each day late, at least ₹5 a day. */
+export function lateFee(mrp: number, lateDays: number): number {
+  return Math.max(lateDays, 0) * Math.max(Math.round(mrp * 0.02), 5);
+}
+
+/** How a returned book is graded, from the damage grades in the pricing model. */
+export const RETURN_GRADES = ["normal", "minor", "major", "lost"] as const;
+export type ReturnGrade = (typeof RETURN_GRADES)[number];
+
+/** Damage charge: nothing for normal wear, 15% or 50% of MRP, or the whole deposit if lost. */
+export function damageCharge(mrp: number, deposit: number, grade: ReturnGrade): number {
+  switch (grade) {
+    case "minor": return Math.round(mrp * 0.15);
+    case "major": return Math.round(mrp * 0.5);
+    case "lost": return deposit;
+    default: return 0;
+  }
+}
+
+/** After this many days late, a book is treated as lost (the deposit goes to the owner). */
+export const LATE_DAYS_COUNTED_AS_LOST = 14;
+
+/**
+ * Who gets what when a rental ends. Damage and late fees come out of the deposit (never
+ * more than the deposit); the reader gets the rest back. The owner gets their share of
+ * the fee, the damage charge, and 70% of the late fee. Matches settle_rental() in the database.
+ */
+export function settleRental(r: { mrp: number; deposit: number; ownerShare: number; lateDays: number; grade: ReturnGrade }) {
+  const late = r.grade === "lost" ? 0 : lateFee(r.mrp, r.lateDays);
+  const damage = Math.min(r.deposit, damageCharge(r.mrp, r.deposit, r.grade));
+  const lateTaken = Math.min(r.deposit - damage, late);
+  return {
+    lateFee: lateTaken,
+    damageCharge: damage,
+    refund: r.deposit - damage - lateTaken,
+    payout: r.ownerShare + damage + Math.round(lateTaken * 0.7),
+  };
+}
