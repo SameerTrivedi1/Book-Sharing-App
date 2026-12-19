@@ -11,6 +11,8 @@ import { LATE_DAYS_COUNTED_AS_LOST, RETURN_GRADES, lateFee, settleRental } from 
 import { getConditionPhotos, getRental, getRentalPeople, type ConditionPhoto, type Rental } from "@/lib/rental-data";
 import { rentalCode, upiPayLink } from "@/lib/upi";
 import { recordSettlementPayment, settleRental as settleAction } from "@/app/actions/tracking";
+import { raiseDispute, resolveDispute } from "@/app/actions/disputes";
+import { getDisputes, type Dispute } from "@/lib/dispute-data";
 import ConditionForm from "@/components/forms/ConditionForm";
 import Field, { inputClass } from "@/components/forms/Field";
 import FormMessage from "@/components/forms/FormMessage";
@@ -42,7 +44,9 @@ async function Content({ params, searchParams }: {
   const role = rental.owner_id === profile.id ? "owner" : rental.renter_id === profile.id ? "renter" : profile.is_admin ? "admin" : null;
   if (!role) notFound();
 
-  const [photos, payments] = await Promise.all([getConditionPhotos(rental.id), getRentalPayments(rental.id)]);
+  const [photos, payments, disputes] = await Promise.all([
+    getConditionPhotos(rental.id), getRentalPayments(rental.id), getDisputes(rental.id),
+  ]);
   const t = dict.track;
   const errors = t.errors as Record<string, string>;
   const errorKey = typeof query.error === "string" ? query.error : null;
@@ -51,6 +55,8 @@ async function Content({ params, searchParams }: {
     : query.returned ? { kind: "success" as const, text: t.returnedNote }
     : query.settled ? { kind: "success" as const, text: t.settledNote }
     : query.recorded ? { kind: "success" as const, text: t.recordedNote }
+    : query.reported ? { kind: "success" as const, text: dict.dispute.reportedNote }
+    : query.resolved ? { kind: "success" as const, text: dict.dispute.resolvedNote }
     : null;
   const back = role === "owner" ? { href: `/${lang}/requests`, label: dict.rent.requestsTitle }
     : role === "renter" ? { href: `/${lang}/rentals`, label: dict.rent.myTitle }
@@ -78,6 +84,7 @@ async function Content({ params, searchParams }: {
       <NextStep rental={rental} role={role} profile={profile} payments={payments} lang={lang} dict={dict} />
       <Settlement rental={rental} role={profile.is_admin ? "admin" : role} payments={payments} dict={dict} />
       <Photos photos={photos} dict={dict} />
+      <Problems rental={rental} role={role} profile={profile} disputes={disputes} payments={payments} lang={lang} dict={dict} />
     </div>
   );
 }
@@ -325,6 +332,82 @@ function Photos({ photos, dict }: { photos: ConditionPhoto[]; dict: Dictionary }
           </div>
         );
       })}
+    </section>
+  );
+}
+
+/** Problem reports: the reader or owner can report one; an admin answers it. */
+function Problems({ rental, role, profile, disputes, payments, lang, dict }: {
+  rental: Rental;
+  role: "owner" | "renter" | "admin";
+  profile: Profile;
+  disputes: Dispute[];
+  payments: Payment[];
+  lang: Locale;
+  dict: Dictionary;
+}) {
+  const t = dict.dispute;
+  const canReport = role !== "admin" && ["paid", "handed_over", "returned", "closed"].includes(rental.status)
+    && !disputes.some((d) => d.status === "open" && d.raised_by === profile.id);
+  const canRegrade = rental.status === "returned" && !!rental.settled_at
+    && !payments.some((p) => p.kind !== "rental_payment" && p.status === "confirmed");
+  if (disputes.length === 0 && !canReport) return null;
+  const who = (d: Dispute) => (d.raised_by === rental.renter_id ? t.byReader : t.byOwner);
+  return (
+    <section className={card} id="problem" data-testid="problems">
+      <h2 className="font-semibold">{t.title}</h2>
+      {disputes.length ? (
+        <ul className="mt-3 space-y-3">
+          {disputes.map((d) => (
+            <li key={d.id} className="rounded-lg border border-line p-3 text-sm" data-testid="dispute">
+              <p className="text-xs text-muted">{who(d)} · {formatDate(d.created_at, lang)}</p>
+              <p className="mt-1">{d.reason}</p>
+              {d.status === "resolved" ? (
+                <p className="mt-2 rounded bg-leaf/10 px-2 py-1.5"><span className="font-medium">{t.answer}</span> {d.decision}
+                  {d.new_grade ? ` (${fill(t.regraded, { grade: dict.track.grades[d.new_grade as keyof typeof dict.track.grades] })})` : ""}</p>
+              ) : profile.is_admin ? (
+                <form action={resolveDispute} className="mt-3 space-y-2">
+                  <input type="hidden" name="lang" value={lang} />
+                  <input type="hidden" name="id" value={d.id} />
+                  <input type="hidden" name="rentalId" value={rental.id} />
+                  <label className="block font-medium">
+                    {t.decisionLabel}
+                    <textarea name="decision" required maxLength={500} rows={2} placeholder={t.decisionHint} className={inputClass + " mt-1"} />
+                  </label>
+                  {canRegrade ? (
+                    <label className="block font-medium">
+                      {t.regradeLabel}
+                      <select name="grade" defaultValue="" className={inputClass + " mt-1"}>
+                        <option value="">{fill(t.keepGrade, { grade: rental.grade ? dict.track.grades[rental.grade] : "" })}</option>
+                        {RETURN_GRADES.filter((g) => g !== rental.grade).map((g) => (
+                          <option key={g} value={g}>{dict.track.grades[g]}</option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : null}
+                  <SubmitButton label={t.resolveSubmit} working={dict.auth.working} />
+                </form>
+              ) : (
+                <p className="mt-2 text-muted">{t.waiting}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {canReport ? (
+        <details className="mt-3 text-sm">
+          <summary className="cursor-pointer font-medium text-brand-text">{t.report}</summary>
+          <form action={raiseDispute} className="mt-3 space-y-2">
+            <input type="hidden" name="lang" value={lang} />
+            <input type="hidden" name="id" value={rental.id} />
+            <label className="block font-medium">
+              {t.reasonLabel}
+              <textarea name="reason" required minLength={10} maxLength={500} rows={3} placeholder={t.reasonHint} className={inputClass + " mt-1"} />
+            </label>
+            <SubmitButton label={t.reportSubmit} working={dict.auth.working} />
+          </form>
+        </details>
+      ) : null}
     </section>
   );
 }

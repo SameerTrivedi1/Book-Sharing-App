@@ -54,12 +54,14 @@ async function ProfileContent({
           : fill(dict.profile.depositFull, { count: profile.clean_returns, left: CLEAN_RETURNS_FOR_HALF_DEPOSIT - profile.clean_returns })}
       </p>
       <nav className="mt-6 grid gap-2 border-t border-line pt-6 sm:grid-cols-2">
+        <Link href={`/${lang}/notifications`} className={quietButtonClass}>{dict.notify.title}</Link>
         <Link href={`/${lang}/my-books`} className={quietButtonClass}>{dict.nav.myBooks}</Link>
         <Link href={`/${lang}/books/new`} className={quietButtonClass}>{dict.nav.listBook}</Link>
         <Link href={`/${lang}/rentals`} className={quietButtonClass}>{dict.nav.myRentals}</Link>
         <Link href={`/${lang}/requests`} className={quietButtonClass}>{dict.nav.requests}</Link>
         {profile.is_admin ? (
           <>
+            <Link href={`/${lang}/admin`} className={quietButtonClass + " sm:col-span-2 border-brand"}>{dict.dashboard.title}</Link>
             <Link href={`/${lang}/admin/books`} className={quietButtonClass}>{dict.nav.admin}</Link>
             <Link href={`/${lang}/admin/payments`} className={quietButtonClass}>{dict.nav.payments}</Link>
             <Link href={`/${lang}/admin/rentals`} className={quietButtonClass}>{dict.nav.returns}</Link>

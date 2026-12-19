@@ -524,7 +524,205 @@
       "nothing_to_pay": "There's nothing to pay here.",
       "already_submitted": "This was already recorded.",
       "reference_used": "That UPI reference was already used. Please check the number.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "reason_short": "Please describe the problem in a few words (at least 10 letters).",
+      "already_open": "You've already reported a problem here. Our team will reply soon.",
+      "dispute_not_found": "We couldn't find that problem report.",
+      "already_resolved": "This problem was already answered.",
+      "decision_needed": "Write your answer first.",
+      "cannot_regrade": "The money has already been sent, so the grade can't change now."
+    }
+  },
+  "notify": {
+    "title": "Notifications",
+    "subtitle": "Updates on your rentals and your books.",
+    "empty": "No notifications yet.",
+    "unreadLabel": "Notifications, {count} new",
+    "kinds": {
+      "new_request": "Someone wants to rent “{title}”. Accept or decline.",
+      "accepted": "The owner accepted your request for “{title}”. Please pay to confirm it.",
+      "declined": "Your request for “{title}” was declined.",
+      "cancelled": "A reader cancelled their request for “{title}”.",
+      "paid": "Payment confirmed for “{title}”. The owner will hand it over soon.",
+      "hand_over_now": "“{title}” is paid for. Please hand it over and add photos.",
+      "handed_over": "“{title}” has been handed over to you. Enjoy reading!",
+      "returned": "The owner has “{title}” back. We're checking the return.",
+      "closed": "Your rental of “{title}” is settled. Your deposit refund has been sent.",
+      "paid_out": "Your payout for “{title}” has been sent.",
+      "payment_rejected": "We couldn't find your payment for “{title}”. Please check the reference.",
+      "dispute_resolved": "We've answered the problem you reported on “{title}”.",
+      "generic": "There's an update on “{title}”."
+    }
+  },
+  "dispute": {
+    "title": "Problems",
+    "report": "Report a problem with this rental",
+    "reasonLabel": "What went wrong?",
+    "reasonHint": "For example: the book was already torn when I got it (see page 20).",
+    "reportSubmit": "Send to our team",
+    "byReader": "Reported by the reader",
+    "byOwner": "Reported by the owner",
+    "waiting": "Our team will look into it and reply here.",
+    "answer": "Our answer:",
+    "regraded": "return changed to: {grade}",
+    "decisionLabel": "Your answer (both people can see it)",
+    "decisionHint": "For example: The photos show the tear was there at hand-over, so no damage charge.",
+    "regradeLabel": "Change how the return was graded? (only before money is sent)",
+    "keepGrade": "Keep it as {grade}",
+    "resolveSubmit": "Send answer and close",
+    "reportedNote": "Thanks. Our team will look into it and reply on this page.",
+    "resolvedNote": "Answered. Both people can see your answer."
+  },
+  "dashboard": {
+    "title": "Admin dashboard",
+    "subtitle": "Everything that needs you, in one place.",
+    "todo": "To do",
+    "books": "new books to check",
+    "payments": "payments to check",
+    "returns": "returns to check",
+    "payouts": "refunds and payouts to send",
+    "late": "late books",
+    "disputes": "problems reported",
+    "money": "Money so far",
+    "received": "Received from readers",
+    "platform": "Platform's share of fees",
+    "owners": "Owners' share of fees",
+    "deposits": "Deposits received",
+    "refunds": "Deposit refunds sent",
+    "payoutsSent": "Owner payouts sent",
+    "withReaders": "{count} books are with readers right now.",
+    "openDisputes": "Problems reported ({count})",
+    "noDisputes": "No open problems."
+  },
+  "legal": {
+    "draftNote": "This is a first draft written to explain how BookShare works. It is not legal advice and should be checked by a lawyer before launch.",
+    "terms": {
+      "title": "Terms of use",
+      "updated": "Last updated: 19 December 2026",
+      "intro": "BookShare Kanpur lets people in Kanpur rent books from each other for a short time. By using the website you agree to these terms.",
+      "sections": [
+        {
+          "heading": "Who we are",
+          "body": [
+            "BookShare Kanpur is an online platform. Books belong to the people who list them (owners), not to us. We help readers find books, collect payments, hold deposits and settle each rental."
+          ]
+        },
+        {
+          "heading": "Your account",
+          "body": [
+            "You must give your real name, area and a working phone number. Keep your password safe; you are responsible for what happens in your account. You must be 18 or older, or use the site with a parent's permission."
+          ]
+        },
+        {
+          "heading": "Listing a book",
+          "body": [
+            "You may list only books you own, in the condition you describe, at the price printed on the book (MRP). Our team checks every listing and may refuse or remove any book."
+          ]
+        },
+        {
+          "heading": "Renting and fees",
+          "body": [
+            "The rental fee is a share of the MRP: 10% for 7 days, 15% for 14 days, 20% for 21 days and 25% for 30 days, with a minimum fee. The owner receives 70% of the fee and the platform keeps 30%. Delivery, when used, is charged separately."
+          ]
+        },
+        {
+          "heading": "Deposit",
+          "body": [
+            "Readers pay a refundable deposit: the full MRP at first, and half the MRP after 3 clean, on-time returns. We hold the deposit and refund what is due after the book is returned and checked."
+          ]
+        },
+        {
+          "heading": "Late returns, damage and loss",
+          "body": [
+            "A late return costs 2% of the MRP for each day late (at least ₹5 a day). Minor damage costs 15% of the MRP and major damage 50%. A book that is lost, unreadable or more than 14 days late may be treated as bought, and the whole deposit goes to the owner. These charges come out of the deposit and are never more than the deposit."
+          ]
+        },
+        {
+          "heading": "Payments",
+          "body": [
+            "Readers pay by UPI to the platform and enter the UPI reference. Refunds and owner payouts are sent by UPI by our team, usually within a few days of the return being checked."
+          ]
+        },
+        {
+          "heading": "Cancelling",
+          "body": [
+            "A reader can cancel for free before paying. After paying, contact us through a problem report and we will refund the payment if the book has not been handed over."
+          ]
+        },
+        {
+          "heading": "Problems and disputes",
+          "body": [
+            "Either person can report a problem on the rental's page. Our team decides using the condition photos taken at hand-over and return. Our decision on the deposit is final for that rental."
+          ]
+        },
+        {
+          "heading": "Fair use",
+          "body": [
+            "Do not list books you don't own, copy or resell rented books, harass other people, or try to get around the platform's payments. We may close accounts that break these rules."
+          ]
+        },
+        {
+          "heading": "Our responsibility",
+          "body": [
+            "We do our best to keep the site working and to settle rentals fairly, but we are not responsible for the content of books or for losses beyond the amounts paid through the platform for that rental."
+          ]
+        },
+        {
+          "heading": "Changes",
+          "body": [
+            "We may update these terms. We will show the new date at the top, and important changes will be announced on the site."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "updated": "Last updated: 19 December 2026",
+      "intro": "This page explains what personal data BookShare Kanpur keeps, why, and who can see it, in line with India's Digital Personal Data Protection Act, 2023.",
+      "sections": [
+        {
+          "heading": "What we collect",
+          "body": [
+            "Your name, email address, password (stored scrambled, we can't read it), area in Kanpur, mobile number, preferred language and, if you add it, your UPI ID. We also keep the books you list, your rentals, payments and their UPI references, condition photos and problem reports."
+          ]
+        },
+        {
+          "heading": "Why we use it",
+          "body": [
+            "To run your account, show your books to readers, arrange hand-overs and deliveries, check payments, refund deposits, pay owners, settle problems, and keep the records the law requires."
+          ]
+        },
+        {
+          "heading": "Who can see it",
+          "body": [
+            "Everyone can see listed books and their photos, the owner's first name and area. Owners see a reader's name and area when the reader asks to rent. Condition photos are seen only by the reader, the owner and our team. Phone numbers and UPI IDs are seen only by our team, to arrange deliveries and send money. We never sell your data."
+          ]
+        },
+        {
+          "heading": "Where it is kept",
+          "body": [
+            "Data is stored with our service providers, Supabase (database and photos) and Vercel (website hosting), which keep it on secure servers that may be outside India."
+          ]
+        },
+        {
+          "heading": "How long we keep it",
+          "body": [
+            "We keep your data while your account is open. Payment records are kept for as long as tax and accounting laws require, even after an account is closed."
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "body": [
+            "You can see and correct your details on your profile at any time. You can ask us to delete your account and data, except records we must keep by law. You can withdraw consent by closing your account."
+          ]
+        },
+        {
+          "heading": "Contact",
+          "body": [
+            "For any privacy question or request, report it through the app or contact the BookShare Kanpur team. We will reply within 30 days."
+          ]
+        }
+      ]
     }
   }
 }

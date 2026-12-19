@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { hasLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import LegalPage from "@/components/LegalPage";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/terms">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  return { title: (await getDictionary(lang)).legal.terms.title };
+}
+
+export default async function Page({ params }: PageProps<"/[lang]/terms">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
+  return <LegalPage lang={lang} doc={dict.legal.terms} dict={dict} />;
+}

@@ -2,13 +2,14 @@ import { describe, expect, it } from "vitest";
 import en from "./dictionaries/en.json";
 import hi from "./dictionaries/hi.json";
 
-type Tree = { [key: string]: string | Tree };
+// Lists (such as the sections of the terms page) are checked item by item.
+type Tree = { [key: string]: unknown } | unknown[];
 
 function flatten(tree: Tree, prefix = ""): Record<string, string> {
   return Object.entries(tree).reduce<Record<string, string>>((out, [key, value]) => {
     const path = prefix ? `${prefix}.${key}` : key;
     if (typeof value === "string") out[path] = value;
-    else Object.assign(out, flatten(value, path));
+    else Object.assign(out, flatten(value as Tree, path));
     return out;
   }, {});
 }

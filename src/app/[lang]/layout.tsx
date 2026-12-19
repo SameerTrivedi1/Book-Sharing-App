@@ -52,7 +52,7 @@ export default async function RootLayout({
         <RememberLanguage lang={lang} />
         <SiteHeader lang={lang} dict={dict} />
         <main className="flex-1">{children}</main>
-        <SiteFooter dict={dict} />
+        <SiteFooter lang={lang} dict={dict} />
       </body>
     </html>
   );
